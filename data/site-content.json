@@ -1,0 +1,174 @@
+{
+  "customText": [],
+  "design": {
+    "desktop": {
+      "brand": {
+        "y": 1
+      },
+      "chartTitle": {
+        "color": "#30453a",
+        "x": 10
+      },
+      "compass": {
+        "font": "georgia",
+        "fontSize": 10,
+        "height": 40,
+        "opacity": 0.9,
+        "width": 48.96,
+        "x": 230.34,
+        "y": -3.8
+      },
+      "desktopHint": {
+        "fontSize": 11,
+        "letterSpacing": 0,
+        "textAlign": "center",
+        "y": -30
+      },
+      "displacementScale": {
+        "font": "georgia"
+      },
+      "heroTitle": {
+        "fontWeight": "300",
+        "letterSpacing": 1,
+        "lineHeight": 1,
+        "textAlign": "left",
+        "x": 0.7,
+        "y": -10
+      },
+      "hintSymbol": {
+        "y": -30
+      },
+      "horizontalArrow": {
+        "arrowColorEnd": "#9a40f2",
+        "arrowColorMid": "#9abaed",
+        "arrowColorStart": "#4075ca",
+        "arrowFlowStrength": 0.75,
+        "arrowOpacity": 0.95,
+        "arrowThickness": 2
+      },
+      "insarComparisonKey": {
+        "background": "#f5f9f229",
+        "opacity": 1
+      },
+      "insarMapBackground": {
+        "background": "#ffffff"
+      },
+      "insarModelMapBackground": {
+        "background": "#ffffff"
+      },
+      "mechanicsChamberMaterial": {
+        "color": "#5b6751"
+      },
+      "mechanicsFailureMaterial": {
+        "color": "#baab71",
+        "pointRadius": 1.9
+      },
+      "mechanicsShearMaterial": {
+        "color": "#0f3c4b",
+        "pointRadius": 1.4
+      },
+      "networkDescription": {
+        "y": -61
+      },
+      "networkTitleFirst": {
+        "x": 29,
+        "y": -1
+      },
+      "networkTitleSecond": {
+        "x": -2,
+        "y": -49
+      },
+      "observationPanel": {
+        "background": "#f3f6f070"
+      },
+      "sceneCoordinates": {
+        "fontSize": 8
+      },
+      "selectedStationLabel": {
+        "font": "georgia"
+      },
+      "stationCoordinates": {
+        "opacity": 0.5
+      },
+      "stationPins": {
+        "background": "#fcfffa",
+        "color": "#121111",
+        "font": "georgia",
+        "opacity": 0.9
+      },
+      "terrainTools": {
+        "height": 40,
+        "opacity": 0.9,
+        "width": 206,
+        "x": -208.7,
+        "y": 61.16
+      },
+      "vectorDate": {
+        "font": "georgia"
+      },
+      "verticalArrow": {
+        "arrowColorEnd": "#9a40f2",
+        "arrowColorMid": "#9abaed",
+        "arrowColorStart": "#4075ca",
+        "arrowFlowStrength": 0.75,
+        "arrowIridescence": 0.6,
+        "arrowOpacity": 0.95,
+        "arrowThickness": 2,
+        "arrowWidth": 1.2
+      }
+    },
+    "mobile": {}
+  },
+  "hidden": [
+    "heroDescription",
+    "heroCross",
+    "panelDetailsLabel",
+    "insarSubtitle",
+    "insarReferenceCaution",
+    "insarCoverageNote",
+    "insarModelFitNote",
+    "referenceDetailsLabel",
+    "hintSymbol",
+    "networkTitleFirst",
+    "coordinateCross",
+    "footerLocationLabel",
+    "footerDivider",
+    "locateStation",
+    "stationCoverage",
+    "horizontalArrow",
+    "verticalArrow",
+    "brandDivider"
+  ],
+  "schemaVersion": 3,
+  "text": {
+    "brandCaption": "",
+    "chartTitleEast": "East Displacement",
+    "chartTitleNorth": "North Displacement",
+    "chartTitleUp": "Vertical Displacement",
+    "desktopHint": "Choose a Station. Follow its Story.",
+    "enkfToggleLabel": "Enkf model",
+    "heroDescription": "\n",
+    "heroEyebrow": "",
+    "heroTitle": "Beneath\nthe \nSurface",
+    "insarObsLabel": "Observation",
+    "insarReferenceHeading": "Reference & Source",
+    "mechanicsAllLabel": "All",
+    "mechanicsBothLabel": "All",
+    "mechanicsSubtitle": "Subsurface View",
+    "mechanicsTitle": "Magma Chamber",
+    "networkTitleFirst": "",
+    "networkTitleSecond": "Alaska Volcano Observatory ",
+    "panelHomeLabel": "Back to the Landscape",
+    "panelPreviewLabel": ""
+  },
+  "typography": {
+    "font": "georgia",
+    "overrides": {
+      "heroTitle": {
+        "font": "georgia",
+        "scale": 1.05,
+        "weight": "inherit"
+      }
+    }
+  }
+}

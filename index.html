@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="description" content="Explore Okmok volcano through real topography, GNSS observations, and a research framework for geodetic data assimilation and mechanical modelling.">
+  <title>Okmok · Beneath the surface</title>
+  <link rel="icon" href="assets/mark-bb6d8cabf8af.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="immersive.css">
+  <link rel="stylesheet" href="insar-viewer.css">
+  <link rel="stylesheet" href="site-editor.css">
+  <link rel="stylesheet" href="displacement-controls.css">
+  <link rel="stylesheet" href="mechanics.css">
+  <link rel="stylesheet" href="terrain-toolbar.css">
+  <link rel="stylesheet" href="stable-layout.css">
+</head>
+<body class="immersive-page">
+  <a class="skip-link" href="#gnss" data-open-panel="gnss">Open GNSS observations</a>
+  <main class="landing-stage" id="overview">
+    <div class="landscape" id="terrain-container">
+      <canvas id="terrain" tabindex="0" aria-label="Explore the real topography of Okmok volcano"></canvas>
+      <div class="landscape-shade" aria-hidden="true"></div>
+      <div id="terrain-loading" class="terrain-loading"><span class="loading-orbit"></span>Preparing the landscape</div>
+    </div>
+    <header class="immersive-header">
+      <a class="brand" href="#overview" aria-label="Okmok home"><img src="assets/mark.svg" alt="" width="29" height="29"><span data-edit-key="brandWord">OKMOK</span><span class="brand-divider"></span><span class="brand-caption" data-edit-key="brandCaption">Volcano research</span></a>
+      <div class="header-right"><span class="header-location" data-edit-key="headerLocation">UMNAK ISLAND, ALASKA</span></div>
+    </header>
+    <div class="landing-copy">
+      <div class="eyebrow"><span class="tiny-cross" data-edit-key="heroCross">+</span><span data-edit-key="heroEyebrow">A LANDSCAPE IN MOTION</span></div>
+      <h1 data-edit-key="heroTitle">Beneath<br>the surface.</h1>
+      <p data-edit-key="heroDescription">Exploring Okmok through<br>geodesy and mechanical modelling.</p>
+      <div class="explore-hint"><span class="hint-symbol" data-edit-key="hintSymbol" aria-hidden="true">✧</span><span class="desktop-hint" data-edit-key="desktopHint">Choose a station. Follow its story.</span><span class="touch-hint" data-edit-key="touchHint">Tap a station to explore.</span></div>
+    </div>
+    <div class="network-heading" hidden id="network-heading"><div><span class="small-label" data-edit-key="networkLabel">OBSERVATION NETWORK</span><h2><span class="network-title-first" data-edit-key="networkTitleFirst">Eight stations.</span><br><span data-edit-key="networkTitleSecond">One moving landscape.</span></h2><p data-edit-key="networkDescription">Choose a station on the terrain.</p></div></div>
+    <div class="network-readout" id="network-readout" hidden aria-live="polite"><span class="network-dot"></span><strong id="map-station-name">OKCE</strong><span id="map-station-detail">GNSS station</span></div>
+    <div class="scene-instrumentation">
+      
+      <div class="terrain-tools"><div class="segmented" aria-label="Terrain appearance"><button class="selected" data-terrain-mode="relief" aria-pressed="true" data-edit-key="reliefLabel">Relief</button><button data-terrain-mode="elevation" aria-pressed="false" data-edit-key="elevationLabel">Elevation</button><button id="open-mechanics" aria-pressed="false" aria-controls="mechanics-panel"><span data-edit-key="mechanicsEntry">Chamber</span></button></div><div class="terrain-utilities"><div class="terrain-compass" role="img" aria-label="North direction"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 15l5 17-5-3-5 3z"/><text x="22" y="7" text-anchor="middle" dominant-baseline="central">N</text></svg></div><button class="icon-button" id="show-stations" aria-pressed="false" aria-label="Show station overview" title="Station overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 7.2l5.6.6M6.6 9.2l-1.2 5.6M17.4 10.2l1.2 5.6M7.2 17.2l9.6.6"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="8" r="2.2"/><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="18" r="2.2"/></svg></button><button class="icon-button" id="toggle-stations" aria-label="Hide GNSS stations" aria-pressed="true" title="Show or hide actual GNSS station positions"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="8"/></svg></button><button class="icon-button" id="reset-terrain" aria-label="Reset terrain view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.1 6M4 4v7h7"/></svg></button></div></div>
+    </div>
+    <footer class="scene-footer"><div class="scene-coordinates"><span class="coordinate-cross" data-edit-key="coordinateCross">+</span><span>53.41° N <i></i> 168.13° W</span><span class="footer-divider"></span><span data-edit-key="footerLocationLabel">OKMOK CALDERA</span></div><div class="terrain-caption"><span>GMRT topography · Vertical scale ×2.4</span><span id="terrain-resolution" class="sr-only">Digital elevation model</span></div></footer>
+    <div class="sr-only">Historical record: <span id="record-span">Loading</span>. <span id="station-count">—</span> GNSS stations.</div>
+  </main>
+  <dialog id="explore-dialog" class="explore-dialog" aria-labelledby="panel-title">
+    <div class="panel-header"><a href="#overview" class="panel-back" id="panel-home" aria-label="Return to the landscape"><img src="assets/mark.svg" width="25" height="25" alt=""><span data-edit-key="panelHomeLabel">Back to the landscape</span></a><button type="button" class="panel-back insar-return" id="panel-gnss" aria-label="Back to GNSS"><img src="assets/mark.svg" width="25" height="25" alt=""><span><span data-edit-key="insarBackLabel">Back to</span> GNSS</span></button><span id="panel-title">Explore Okmok</span><button id="close-panel" class="icon-button" aria-label="Close panel"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="observation-path" aria-label="Observation path"><span data-edit-key="pathLandscapeLabel">Landscape</span><i>›</i><strong id="path-station">OKCE</strong><i>›</i><span id="path-view">GNSS record</span></div>
+    <div class="panel-body">
+    <section class="observations-section content-width section-space panel-view" data-panel="gnss" hidden id="observations" aria-labelledby="observation-title">
+      <div class="station-heading"><div><span class="small-label" data-edit-key="selectedStationLabel">SELECTED STATION</span><h2 id="observation-title">OKCE</h2><p id="station-coordinates">Loading coordinates</p></div><div class="station-actions"><button id="locate-station" class="locate-station" aria-label="Locate selected station on terrain"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span data-edit-key="locateStationLabel">Locate on terrain</span></button><button type="button" class="subtle-button" id="browse-insar" disabled>View InSAR <span class="navigation-arrow" aria-hidden="true">↗</span></button><button class="subtle-button" id="download-data"><span data-edit-key="downloadDataLabel">Download CSV</span> <span class="navigation-arrow">↓</span></button></div></div>
+      <div class="station-coverage"><span id="station-coverage">Loading observation coverage</span><span><i></i><span id="station-link-status">Linked to terrain</span></span></div>
+      <div class="observation-card">
+        <div class="chart-controls"><label class="station-select-label"><span data-edit-key="stationFieldLabel">STATION</span><select id="station-select" aria-label="GNSS station"><option>Loading…</option></select></label><div class="segmented component-control" aria-label="Displacement component"><button class="selected" data-component="up" aria-pressed="true" data-edit-key="verticalComponentLabel">Vertical</button><button data-component="east" aria-pressed="false" data-edit-key="eastComponentLabel">East</button><button data-component="north" aria-pressed="false" data-edit-key="northComponentLabel">North</button></div><label class="range-select-label"><span class="sr-only">Date range</span><select id="range-select"><option value="all">Full record</option><option value="insar">InSAR overlap</option><option value="5">Latest 5 years of record</option><option value="2">Latest 2 years of record</option><option value="1">Latest year of record</option></select></label></div>
+        <div class="vector-controls" id="vector-controls" aria-label="Station displacement vectors">
+          <div class="vector-topline"><span>Displacement vectors</span><input class="vector-date" id="vector-date" type="date" aria-label="Displacement date"></div>
+          <input class="vector-scrubber" id="vector-scrubber" type="range" min="0" max="0" value="0" step="1" aria-label="Displacement observation date">
+          <label class="vector-observation" id="vector-observation-field" hidden><span>Observation</span><select id="vector-observation" aria-label="Observation on the selected date" disabled></select></label>
+          <div class="vector-values"><span><i aria-hidden="true"></i>Horizontal <output id="vector-horizontal">—</output></span><span><i aria-hidden="true"></i>Vertical <output id="vector-vertical">—</output></span></div>
+          <span class="sr-only" id="vector-status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="chart-summary"><div><span id="chart-station-label">—</span><h4 id="chart-title">Vertical displacement</h4></div><div class="chart-summary-right"><strong id="point-count">—</strong><span data-edit-key="observationCountLabel">observations in view</span></div></div>
+        <div class="chart-wrap" id="chart-wrap"><canvas id="displacement-chart" aria-label="Scatter plot of measured GNSS displacement in millimetres" role="img"></canvas><div class="chart-insar-guides" id="chart-insar-guides" aria-hidden="true"></div><div class="insar-time-rail chart-events" id="insar-time-rail" aria-label="InSAR acquisition markers on the GNSS chart"></div><div class="insar-marker-tooltip" id="insar-marker-tooltip" role="tooltip" hidden></div><div class="insar-date-picker" id="insar-date-picker" hidden><div><span id="insar-picker-label">Select an acquisition</span><button id="close-date-picker" aria-label="Close acquisition list">×</button></div><div id="insar-date-options"></div></div><div class="chart-tooltip" id="chart-tooltip" hidden></div><div class="chart-empty" id="chart-empty" hidden>Observations could not be loaded.</div></div>
+        <div class="chart-footer"><div class="chart-legend"><span><i class="legend-point"></i><span data-edit-key="gnssLegendLabel">GNSS observations</span></span><span><i class="legend-insar"></i><span data-edit-key="insarLegendLabel">InSAR dates</span></span><label class="uncertainty-control"><input type="checkbox" id="show-uncertainty"><span data-edit-key="uncertaintyLabel">Show ±1σ</span></label><label class="model-control"><input type="checkbox" id="show-enkf" aria-describedby="enkf-status"><i class="legend-model" aria-hidden="true"></i><span data-edit-key="enkfToggleLabel">enkf model</span></label></div><span id="date-range">—</span></div>
+        <p class="enkf-status" id="enkf-status" role="status" hidden></p>
+        <div class="chart-event-caption"><p id="insar-time-hint">Loading acquisition dates…</p><div><span id="insar-epoch-count"></span><button id="zoom-insar" class="time-action"><span data-edit-key="overlapLabel">View overlap</span> <span class="navigation-arrow">↗</span></button></div></div>
+        <div class="reference-note"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2"/><path d="M10 9v5m0-8v.4"/></svg><p id="reference-note">Original observation epochs are preserved. Data are displayed as individual measurements.</p></div>
+      </div>
+    </section>
+
+    <section class="panel-view content-width" id="insar-detail" hidden aria-label="InSAR acquisition"></section>
+    </div>
+    <div class="panel-bottom"><span data-edit-key="panelPreviewLabel">OKMOK</span></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <section class="mechanics-panel" id="mechanics-panel" aria-labelledby="mechanics-title" hidden>
+    <header class="mechanics-heading"><span class="small-label" data-edit-key="mechanicsEyebrow">BENEATH OKMOK</span><h2 id="mechanics-title" data-edit-key="mechanicsTitle">Magma chamber.</h2><p data-edit-key="mechanicsSubtitle">Subsurface view</p><div class="mechanics-legend"><span><i id="mechanics-chamber-material"></i><span data-edit-key="mechanicsChamberLabel">Chamber</span></span><span><i id="mechanics-failure-material"></i><span data-edit-key="mechanicsFailureLabel">Tensile</span></span><span><i id="mechanics-shear-material"></i><span data-edit-key="mechanicsShearLabel">Shear</span></span></div></header>
+    <button id="mechanics-reset" class="mechanics-reset" aria-label="Reset chamber view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.1 6M4 4v7h7"/></svg></button>
+    <button id="close-mechanics" class="mechanics-close" aria-label="Close magma and failure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <div class="mechanics-readout"><strong id="mechanics-count">0</strong><span data-edit-key="mechanicsCountLabel">failure samples</span></div>
+    <div class="mechanics-status" id="mechanics-status" role="status" hidden></div>
+    <div class="mechanics-controls" id="mechanics-controls">
+      <div class="mechanics-snapshot-date" id="mechanics-snapshot-date" aria-live="polite"></div>
+      <div class="mechanics-options">
+        <div class="mechanics-kind" aria-label="Failure criterion"><button data-failure-kind="tf" aria-pressed="true" data-edit-key="mechanicsTfLabel">Tensile</button><button data-failure-kind="cf" aria-pressed="false" data-edit-key="mechanicsCfLabel">Shear</button><button data-failure-kind="all" aria-pressed="false" data-edit-key="mechanicsBothLabel">all</button></div>
+        <label class="mechanics-field"><span id="mechanics-strength-label">Tensile strength</span><select id="mechanics-strength" aria-label="Failure strength" disabled><option>—</option></select></label>
+        <label class="mechanics-field" id="mechanics-shear-strength-field" hidden><span data-edit-key="mechanicsCohesionLabel">Cohesion</span><select id="mechanics-shear-strength" aria-label="Shear cohesion" disabled><option>—</option></select></label>
+      </div>
+    </div>
+  </section>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="mechanics.js"></script>
+  <script type="module" src="site-editor.js"></script>
+</body>
+</html>

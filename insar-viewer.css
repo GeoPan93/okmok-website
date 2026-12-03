@@ -1,0 +1,108 @@
+/* Regional observation and matching EnKF result, opened from a station timeline. */
+.insar-detail[hidden]{display:none!important}
+.insar-detail-shell{padding:24px 0 28px;color:#304b3b}
+.insar-return{transition:color .2s}
+.explore-dialog:not(.showing-insar) #panel-gnss,.explore-dialog.showing-insar #panel-home{display:none}
+.panel-header .insar-return{padding:0}
+.insar-return:hover{color:#2b5639}
+.insar-detail-heading{position:relative;padding:12px 0 23px}
+.insar-detail-heading>.small-label{font-size:7px;letter-spacing:1.6px;color:#91a18e}
+.insar-detail-heading h2{font-size:clamp(26px,2.4vw,36px);line-height:1.14;letter-spacing:-1.1px;font-weight:500;margin:10px 0}
+.insar-detail-subtitle{font-size:9px;line-height:1.6;color:#879783;padding-right:85px}
+.insar-track-badge{position:absolute;right:0;bottom:22px;font-size:9px;color:#6b8269;background:#eaf0e5;border:1px solid #e0e9db;border-radius:18px;padding:7px 10px;white-space:nowrap}
+.insar-comparison-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:center;border:1px solid #e0e8da;border-radius:13px;background:#f1f5ed;margin-bottom:14px}
+.insar-map-summary{display:flex;flex-direction:column;gap:7px;padding:16px 17px}
+.insar-map-summary strong{font-size:11px;font-weight:500;color:#496541}
+.insar-map-summary>span{font-size:8px;line-height:1.6;color:#85977d}
+.insar-color-legend{padding:14px 17px}.insar-color-gradient{height:6px;border-radius:3px;box-shadow:inset 0 0 0 1px #1b382d08}.insar-color-labels{display:flex;justify-content:space-between;margin-top:7px;font-size:8px;font-variant-numeric:tabular-nums;color:#819277}.insar-color-labels>span:nth-child(2){color:#697f5e}
+.insar-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+.insar-map-card,.insar-model-card{min-width:0;overflow:hidden;background:#fff;border:1px solid #dfe7dc;border-radius:15px;box-shadow:0 8px 32px #2a4a2e04}
+.insar-panel-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:48px;padding:14px 16px 13px;border-bottom:1px solid #e8eee3;background:#fcfdfaff}
+.insar-panel-label{font-size:15px;font-weight:500;line-height:1.3;letter-spacing:-.3px;color:#3b5b3b}
+.insar-map,.insar-model-map{position:relative;isolation:isolate;width:100%;aspect-ratio:1.3;overflow:hidden;background:#edf1ea}
+.insar-raster,.insar-model-raster{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none}
+.insar-map-status,.insar-model-status{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:25px;text-align:center;font-size:11px;color:#7e9079;line-height:1.8}
+.insar-map-status.is-error,.insar-model-status.is-error{color:#8f7666}
+.insar-model-card.is-unavailable .insar-model-map{background:#f2f5ee}
+.insar-model-card.is-unavailable .insar-map-coordinates{color:#a4af9b}
+.insar-model-status strong{font-size:11px;font-weight:450;line-height:1.8;max-width:210px;color:#7e9174}
+.insar-model-status .insar-empty-mark{font-size:24px;font-weight:300;line-height:1;color:#b0bda6;margin-bottom:2px}
+.insar-model-status .insar-empty-detail{font-size:8px;line-height:1.8;color:#9ba992;max-width:215px}
+.insar-retry{font-size:10px;border:1px solid #d5dfd0;background:#f9fcf6;padding:8px 14px;border-radius:20px;color:#58754f}
+.insar-north{position:absolute;top:12px;right:12px;display:block;border:1px solid #ffffffa6;border-radius:14px;padding:5px 8px;background:#fbfff7c9;backdrop-filter:blur(10px);color:#53674f;font-size:9px;letter-spacing:.5px;box-shadow:0 2px 6px #23452808}
+.insar-distance{position:absolute;left:17px;bottom:16px;padding-top:4px;border-top:2px solid #53674f;font-size:8px;text-align:center;line-height:1.5;color:#405839;filter:drop-shadow(0 1px 2px #fff);font-weight:500}
+.insar-distance:before,.insar-distance:after{content:'';position:absolute;top:-4px;height:6px;width:1px;background:#53674f}.insar-distance:before{left:0}.insar-distance:after{right:0}
+.insar-station-pin,.insar-model-station{position:absolute;z-index:2;transform:translate(-50%,-50%);width:12px;height:12px;border:2px solid #fff;box-shadow:0 0 0 1px #244b32,0 2px 7px #122d2925;background:#31553c;border-radius:50%}
+:is(.insar-station-pin,.insar-model-station) i{position:absolute;inset:-5px;border:1px solid #fcfff6a8;border-radius:50%}
+:is(.insar-station-pin,.insar-model-station) strong{position:absolute;left:19px;top:50%;transform:translateY(-50%);padding:5px 8px;border-radius:5px;background:#fafff2eb;border:1px solid #fff;color:#2d4d33;font-size:9px;line-height:1.1;font-weight:550;letter-spacing:.5px;box-shadow:0 3px 8px #1d3e2310}
+:is(.insar-station-pin,.insar-model-station).label-left strong{left:auto;right:19px}
+.insar-map-coordinates{display:flex;justify-content:space-between;padding:7px 12px;background:#f9fbf7;font-size:7px;color:#99a593;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.insar-coverage-note{font-size:9px;line-height:1.8;color:#81947a;padding:15px 2px 0;max-width:95%}
+.insar-reference-caution{font-size:8px;line-height:1.8;color:#8c8978;padding:10px 2px 0}
+.insar-source-notes{margin-top:20px;padding:16px 0 0;border-top:1px solid #e0e8dc;color:#758b6d}
+.insar-source-notes summary{font-size:9px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:3px 0}
+.insar-source-notes summary::-webkit-details-marker{display:none}.insar-source-notes summary:after{content:'+';font-size:15px;font-weight:300}.insar-source-notes[open] summary:after{content:'−'}
+.insar-source-notes dl{display:grid;grid-template-columns:85px 1fr;gap:9px 13px;margin:17px 0 0;font-size:8px;line-height:1.8}.insar-source-notes dt{color:#8fa086}.insar-source-notes dd{margin:0;color:#6e8364;overflow-wrap:anywhere}
+@media(max-width:600px){.insar-detail-shell{padding-top:16px}.insar-detail-heading{padding:8px 0 18px}.insar-detail-heading h2{font-size:27px;letter-spacing:-.8px}.insar-detail-subtitle{font-size:8px;padding-right:75px}.insar-track-badge{font-size:8px;padding:6px 8px;bottom:18px}.insar-map-card,.insar-model-card{border-radius:13px}.insar-comparison-key{margin-bottom:12px}.insar-map-summary{padding:14px 14px 8px}.insar-map-summary strong{font-size:10px}.insar-color-legend{padding:9px 14px 14px}.insar-panel-heading{min-height:44px;padding:12px 14px}.insar-panel-label{font-size:14px}.insar-coverage-note{font-size:8px;max-width:100%}.insar-source-notes{margin-top:15px}.insar-source-notes dl{grid-template-columns:75px 1fr;gap:8px 10px}.insar-north{top:10px;right:10px}.insar-distance{left:16px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){.insar-return{transition:none}}
+
+/* Residual subtraction: a few composited image layers reveal the numeric map. */
+.insar-view-controls{display:flex;align-items:center;justify-content:flex-end;gap:15px;margin:0 0 12px;scroll-margin-top:68px}
+.insar-residual-button{display:inline-flex;align-items:center;justify-content:center;min-height:33px;padding:8px 20px;border:1px solid #cfdace;border-radius:24px;background:#fcfdf9;color:#3f5b43;font-size:10px;font-weight:500;letter-spacing:.15px;box-shadow:0 2px 8px #29482a06;transition:background .2s,border-color .2s,box-shadow .2s}
+.insar-residual-button:hover:not(:disabled){background:#edf3e9;border-color:#aabda5;box-shadow:0 3px 12px #29482a0c}
+.insar-residual-button[aria-pressed=true]{background:#36543e;border-color:#36543e;color:#fbfff8}
+.insar-residual-button:disabled{opacity:.4;cursor:default}
+.insar-residual-button:focus-visible{outline:2px solid #6d8b65;outline-offset:4px}
+.insar-residual-message{font-size:9px;color:#8c7665}
+.insar-comparison-stage{position:relative;isolation:isolate}
+.insar-comparison[hidden],.insar-residual-card[hidden],.insar-map-summary[hidden]{display:none!important}
+.insar-residual-card{width:100%;max-width:clamp(280px,calc(100dvh - 260px),640px);min-width:0;overflow:hidden;margin:0 auto;background:#fff;border:1px solid #dfe7dc;border-radius:15px;box-shadow:0 8px 32px #2a4a2e04}
+.insar-comparison-stage:not(.is-residual)>.insar-residual-card{position:absolute;top:0;left:0;right:0}
+.insar-residual-map{position:relative;isolation:isolate;width:100%;aspect-ratio:1.3;overflow:hidden;background:#fff}
+.insar-residual-raster{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none}
+.insar-residual-formula{font-size:10px;line-height:1.5;letter-spacing:.1px;color:#879982}
+/* No per-pixel nodes, 3D contexts, moving filters or per-frame JS writes. */
+.insar-subtraction-layer{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:visible}
+.insar-subtract-plane{position:absolute;overflow:hidden;will-change:transform,opacity;transform-origin:50% 50%}
+.insar-subtract-plane.is-model{z-index:1}
+.insar-subtract-image{display:block;width:100%;height:100%;object-fit:fill;user-select:none}
+.insar-subtract-reveal{position:absolute;overflow:hidden;z-index:2;contain:paint}
+.insar-subtract-window,.insar-subtract-result{position:absolute;inset:0;overflow:hidden;will-change:transform}
+.insar-subtract-scan{position:absolute;top:0;bottom:0;left:-1px;width:1px;background:#54765b;will-change:transform,opacity}
+.insar-subtract-equation{position:absolute;z-index:3;display:flex;justify-content:center;align-items:center;gap:13px;height:40px;color:#425c45;font-size:15px;line-height:1;font-weight:500;letter-spacing:-.2px;will-change:opacity}
+.insar-subtract-equation .equation-minus{font-size:29px;font-weight:400;color:#99734d}
+.insar-subtract-equation .equation-equals{color:#9ba797;font-weight:400}
+.insar-subtract-equation .equation-result{color:#31543b}
+.is-subtracting .insar-raster,.is-subtracting .insar-model-raster{visibility:hidden}
+.is-subtracting .insar-residual-map>*,.is-subtracting .insar-residual-card>.insar-panel-heading{visibility:hidden}
+@media(max-width:600px){.insar-residual-card{border-radius:13px}.insar-residual-button{min-height:36px;font-size:11px}.insar-view-controls{margin-bottom:10px}.insar-subtract-equation{font-size:13px;gap:10px}}
+@media(prefers-reduced-motion:reduce){.insar-residual-button{transition:none}.insar-subtraction-layer{display:none}}
+.insar-failure-summary{margin:0 0 14px;padding:11px 13px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:13px;background:color-mix(in srgb,currentColor 3%,transparent);color:inherit}
+.insar-failure-summary[hidden]{display:none}
+.failure-summary-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:11px;margin-bottom:9px}
+.failure-summary-heading>span:first-child{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 9px;min-width:0}
+.failure-snapshot-month{font-size:9px;opacity:.65;text-align:right;white-space:nowrap}
+.failure-percentages{display:flex;flex-wrap:wrap;gap:8px 23px}
+.failure-percentage{display:flex;align-items:baseline;gap:7px}
+.failure-percentage strong{font-size:16px;letter-spacing:-.025em;font-weight:400;line-height:1.2;font-variant-numeric:tabular-nums}
+.failure-percentage>span{font-size:10px;opacity:.65}
+.failure-source-criterion{font-size:9px;opacity:.65}
+#mechanics-controls.is-docked{position:static;inset:auto;transform:none;width:100%;max-height:none;overflow:visible;margin:0 0 9px;padding:0;border:0;border-radius:0;background:none;backdrop-filter:none;box-shadow:none;color:inherit}
+#mechanics-controls.is-docked .mechanics-snapshot-date{display:none}
+#mechanics-controls.is-docked .mechanics-options{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:0;border:0}
+#mechanics-controls.is-docked .mechanics-kind{order:0;flex:0 0 auto;width:auto;box-sizing:border-box;justify-content:flex-start;padding:2px;gap:2px}
+#mechanics-controls.is-docked .mechanics-kind button{flex:0 0 auto;padding:6px 10px;font-size:10px;min-height:26px}
+#mechanics-controls.is-docked .mechanics-field{flex:0 0 auto;min-width:0;width:auto;font-size:8px;gap:2px;letter-spacing:.04em}
+#mechanics-controls.is-docked .mechanics-field select{width:auto;min-width:58px;font-size:11px;padding:2px 17px 2px 0}
+.failure-controls-slot+.failure-percentages{padding-top:8px;border-top:1px solid color-mix(in srgb,currentColor 10%,transparent)}
+
+.insar-acquisition-controls { display: grid; grid-template-columns: minmax(86px, .7fr) minmax(130px, 1fr) 32px 32px; align-items: end; gap: 8px; margin: 0 0 16px; }
+.insar-acquisition-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; font-size: 9px; color: #657c61; }
+.insar-acquisition-field select { width: 100%; min-width: 0; height: 34px; padding: 6px 8px; border: 1px solid #cfdbca; border-radius: 9px; background: #f8fbf3b3; color: #3f5b43; font: inherit; font-size: 11px; }
+.insar-acquisition-step { height: 34px; padding: 0; border: 1px solid #cfdbca; border-radius: 9px; background: #f8fbf3b3; color: #3f5b43; font-size: 22px; line-height: 1; }
+.insar-acquisition-step:disabled { opacity: .35; cursor: default; }
+.insar-acquisition-controls :is(select,button):focus-visible { outline: 2px solid #7d9d6f; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .insar-acquisition-controls { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) 28px 28px; gap: 6px; }
+  .insar-acquisition-field select { padding-inline: 5px; font-size: 10px; }
+}

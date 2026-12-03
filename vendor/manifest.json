@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "name": "moveable",
+      "version": "0.53.0",
+      "license": "MIT",
+      "sourceTarball": "https://registry.npmjs.org/moveable/-/moveable-0.53.0.tgz",
+      "tarballIntegrity": "sha512-71jS9zIoQzMhnNvduhg4tUEdm23+fO/40FN7muVMbZvVwbTku2MIxxLhnU4qFvxI4oVxn75l79SbtgjuA+s7Pw==",
+      "files": {
+        "moveable.min.js": {
+          "bytes": 245551,
+          "sha256": "6c6c78751303afd6212398c148dd767d83f1d6bc1858569c140a8f0dafe22f41"
+        },
+        "moveable.LICENSE.txt": {
+          "bytes": 1064,
+          "sha256": "77f98221f8531e87aa227c0a8d63c17c903dd4d36daf24bdc48296b09e06a25e"
+        },
+        "moveable.min.js.map": {
+          "bytes": 96,
+          "sha256": "c9b25853058ff525a333ac456b69f86ee9786b3604738a6b398619cac16ca86c"
+        }
+      }
+    },
+    {
+      "name": "selecto",
+      "version": "1.26.3",
+      "license": "MIT",
+      "sourceTarball": "https://registry.npmjs.org/selecto/-/selecto-1.26.3.tgz",
+      "tarballIntegrity": "sha512-gZHgqMy5uyB6/2YDjv3Qqaf7bd2hTDOpPdxXlrez4R3/L0GiEWDCFaUfrflomgqdb3SxHF2IXY0Jw0EamZi7cw==",
+      "files": {
+        "selecto.min.js": {
+          "bytes": 62204,
+          "sha256": "2ec017a727576abb0660ef0fbde29fa7b194bdbfe172406b4069b93e0fade45f"
+        },
+        "selecto.LICENSE.txt": {
+          "bytes": 1064,
+          "sha256": "f0a8acccf5e11935501025a8035e78c9d44007e68f17344783d44810075e92aa"
+        },
+        "selecto.min.js.map": {
+          "bytes": 89069,
+          "sha256": "209e6a9656e364d54dc5cd5487962e42f0016ff32493e778db1bf74d0f1952f3"
+        }
+      }
+    }
+  ]
+}

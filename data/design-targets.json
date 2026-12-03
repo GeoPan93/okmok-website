@@ -1,0 +1,1836 @@
+{
+  "schemaVersion": 1,
+  "targets": [
+    {
+      "id": "brandCaption",
+      "selector": "[data-edit-key=\"brandCaption\"]",
+      "label": "Brand Caption",
+      "group": "Header",
+      "movable": true,
+      "resizable": true,
+      "textKey": "brandCaption",
+      "deletable": true
+    },
+    {
+      "id": "headerLocation",
+      "selector": "[data-edit-key=\"headerLocation\"]",
+      "label": "Header Location",
+      "group": "Header",
+      "movable": true,
+      "resizable": true,
+      "textKey": "headerLocation",
+      "deletable": true
+    },
+    {
+      "id": "heroEyebrow",
+      "selector": "[data-edit-key=\"heroEyebrow\"]",
+      "label": "Hero Eyebrow",
+      "group": "Home",
+      "movable": true,
+      "resizable": true,
+      "textKey": "heroEyebrow",
+      "deletable": true
+    },
+    {
+      "id": "heroTitle",
+      "selector": "[data-edit-key=\"heroTitle\"]",
+      "label": "Hero Title",
+      "group": "Home",
+      "movable": true,
+      "resizable": true,
+      "textKey": "heroTitle",
+      "deletable": true
+    },
+    {
+      "id": "heroDescription",
+      "selector": "[data-edit-key=\"heroDescription\"]",
+      "label": "Hero Description",
+      "group": "Home",
+      "movable": true,
+      "resizable": true,
+      "textKey": "heroDescription",
+      "deletable": true
+    },
+    {
+      "id": "desktopHint",
+      "selector": "[data-edit-key=\"desktopHint\"]",
+      "label": "Desktop Hint",
+      "group": "Home",
+      "movable": true,
+      "resizable": true,
+      "textKey": "desktopHint",
+      "deletable": true
+    },
+    {
+      "id": "touchHint",
+      "selector": "[data-edit-key=\"touchHint\"]",
+      "label": "Touch Hint",
+      "group": "Home",
+      "movable": true,
+      "resizable": true,
+      "textKey": "touchHint",
+      "deletable": true
+    },
+    {
+      "id": "networkLabel",
+      "selector": "[data-edit-key=\"networkLabel\"]",
+      "label": "Network Label",
+      "group": "Stations",
+      "movable": true,
+      "resizable": true,
+      "textKey": "networkLabel",
+      "deletable": true
+    },
+    {
+      "id": "networkTitleFirst",
+      "selector": "[data-edit-key=\"networkTitleFirst\"]",
+      "label": "Network Title First",
+      "group": "Stations",
+      "movable": true,
+      "resizable": true,
+      "textKey": "networkTitleFirst",
+      "deletable": true
+    },
+    {
+      "id": "networkTitleSecond",
+      "selector": "[data-edit-key=\"networkTitleSecond\"]",
+      "label": "Network Title Second",
+      "group": "Stations",
+      "movable": true,
+      "resizable": true,
+      "textKey": "networkTitleSecond",
+      "deletable": true
+    },
+    {
+      "id": "networkDescription",
+      "selector": "[data-edit-key=\"networkDescription\"]",
+      "label": "Network Description",
+      "group": "Stations",
+      "movable": true,
+      "resizable": true,
+      "textKey": "networkDescription",
+      "deletable": true
+    },
+    {
+      "id": "dataTitle",
+      "selector": "[data-edit-key=\"dataTitle\"]",
+      "label": "Data Title",
+      "group": "Data notes",
+      "movable": true,
+      "resizable": true,
+      "textKey": "dataTitle",
+      "deletable": true,
+      "retired": true
+    },
+    {
+      "id": "dataIntro",
+      "selector": "[data-edit-key=\"dataIntro\"]",
+      "label": "Data Intro",
+      "group": "Data notes",
+      "movable": true,
+      "resizable": true,
+      "textKey": "dataIntro",
+      "deletable": true,
+      "retired": true
+    },
+    {
+      "id": "brand",
+      "selector": ".immersive-header .brand",
+      "label": "Brand",
+      "group": "Header",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "logo",
+      "selector": ".immersive-header .brand img",
+      "label": "Logo",
+      "group": "Header",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "showStations",
+      "selector": "#show-stations",
+      "label": "Station overview button",
+      "group": "Terrain",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "previewBadge",
+      "selector": "#open-provenance",
+      "label": "Preview Badge",
+      "group": "Header",
+      "movable": true,
+      "resizable": true,
+      "retired": true
+    },
+    {
+      "id": "heroBlock",
+      "selector": ".landing-copy",
+      "label": "Hero Block",
+      "group": "Home",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "exploreHint",
+      "selector": ".explore-hint",
+      "label": "Explore Hint",
+      "group": "Home",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "networkHeading",
+      "selector": "#network-heading",
+      "label": "Network Heading",
+      "group": "Stations",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "fitStations",
+      "selector": "#fit-stations",
+      "label": "Fit Stations",
+      "group": "Stations",
+      "movable": true,
+      "resizable": true,
+      "retired": true
+    },
+    {
+      "id": "stationReadout",
+      "selector": "#network-readout",
+      "label": "Station Readout",
+      "group": "Stations",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "terrainTools",
+      "selector": ".scene-instrumentation .terrain-tools",
+      "label": "Terrain Tools",
+      "group": "Terrain",
+      "movable": true,
+      "resizable": true,
+      "retired": true
+    },
+    {
+      "id": "compass",
+      "selector": ".scene-instrumentation .terrain-compass",
+      "label": "Compass",
+      "group": "Terrain",
+      "movable": true,
+      "resizable": true,
+      "retired": true
+    },
+    {
+      "id": "reliefButton",
+      "selector": "[data-terrain-mode=\"relief\"]",
+      "label": "Relief Button",
+      "group": "Terrain",
+      "movable": true,
+      "resizable": true,
+      "textKey": "reliefLabel",
+      "deletable": true
+    },
+    {
+      "id": "elevationButton",
+      "selector": "[data-terrain-mode=\"elevation\"]",
+      "label": "Elevation Button",
+      "group": "Terrain",
+      "movable": true,
+      "resizable": true,
+      "textKey": "elevationLabel",
+      "deletable": true
+    },
+    {
+      "id": "toggleStations",
+      "selector": "#toggle-stations",
+      "label": "Toggle Stations",
+      "group": "Terrain",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "resetTerrain",
+      "selector": "#reset-terrain",
+      "label": "Reset Terrain",
+      "group": "Terrain",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "sceneCoordinates",
+      "selector": ".scene-coordinates",
+      "label": "Scene Coordinates",
+      "group": "Footer",
+      "movable": false,
+      "resizable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "terrainCaption",
+      "selector": ".scene-footer .terrain-caption",
+      "label": "Terrain Caption",
+      "group": "Footer",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "dataNotesButton",
+      "selector": "#footer-data-notes",
+      "label": "Data Notes Button",
+      "group": "Footer",
+      "movable": true,
+      "resizable": true,
+      "retired": true
+    },
+    {
+      "id": "panelHome",
+      "selector": "#panel-home",
+      "label": "Panel Home",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "panelClose",
+      "selector": "#close-panel",
+      "label": "Panel Close",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "observationPath",
+      "selector": ".observation-path",
+      "label": "Observation Path",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "stationHeading",
+      "selector": ".station-heading",
+      "label": "Station Heading",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "stationTitle",
+      "selector": "#observation-title",
+      "label": "Station Title",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "stationCoordinates",
+      "selector": "#station-coordinates",
+      "label": "Station Coordinates",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "locateStation",
+      "selector": "#locate-station",
+      "label": "Locate Station",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "downloadData",
+      "selector": "#download-data",
+      "label": "Download Data",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "stationCoverage",
+      "selector": ".station-coverage",
+      "label": "Station Coverage",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "observationCard",
+      "selector": ".observation-card",
+      "label": "Observation Card",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "chartControls",
+      "selector": ".chart-controls",
+      "label": "Chart Controls",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "stationSelect",
+      "selector": "#station-select",
+      "label": "Station Select",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "componentControl",
+      "selector": ".component-control",
+      "label": "Component Control",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "rangeSelect",
+      "selector": "#range-select",
+      "label": "Range Select",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "chartSummary",
+      "selector": ".chart-summary",
+      "label": "Chart Summary",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "chartTitle",
+      "selector": "#chart-title",
+      "label": "Chart Title",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKeys": [
+        "chartTitleUp",
+        "chartTitleEast",
+        "chartTitleNorth"
+      ],
+      "deletable": true
+    },
+    {
+      "id": "chart",
+      "selector": "#chart-wrap",
+      "label": "Chart",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "chartLegend",
+      "selector": ".chart-legend",
+      "label": "Chart Legend",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "chartCaption",
+      "selector": ".chart-event-caption",
+      "label": "Chart Caption",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "referenceNote",
+      "selector": ".reference-note",
+      "label": "Reference Note",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "panelBottom",
+      "selector": ".panel-bottom",
+      "label": "Panel Bottom",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "insarReturn",
+      "selector": ".insar-return",
+      "label": "InSAR Return",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "insarHeading",
+      "selector": ".insar-detail-heading",
+      "label": "InSAR Heading",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "insarTrack",
+      "selector": ".insar-track-badge",
+      "label": "InSAR Track",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "insarCard",
+      "selector": ".insar-map-card",
+      "label": "InSAR Card",
+      "group": "InSAR",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "insarSummary",
+      "selector": ".insar-map-summary",
+      "label": "InSAR Summary",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "insarLegend",
+      "selector": ".insar-color-legend",
+      "label": "InSAR Legend",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "insarSource",
+      "selector": ".insar-source-notes",
+      "label": "InSAR Source",
+      "group": "InSAR",
+      "movable": false,
+      "resizable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "dataDialog",
+      "selector": "#data-dialog",
+      "label": "Data Dialog",
+      "group": "Data notes",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "retired": true
+    },
+    {
+      "id": "observationPanel",
+      "selector": "#explore-dialog",
+      "label": "Observation Panel",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "landscape",
+      "selector": "#terrain-container",
+      "label": "Landscape",
+      "group": "Terrain",
+      "movable": false,
+      "resizable": false,
+      "deletable": true
+    },
+    {
+      "id": "stationPins",
+      "selector": ".terrain-station",
+      "label": "Station Pins",
+      "group": "Stations",
+      "movable": false,
+      "resizable": false,
+      "shared": true,
+      "deletable": true
+    },
+    {
+      "id": "insarDateNodes",
+      "selector": ".time-diamond",
+      "label": "InSAR Date Nodes",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "shared": true,
+      "deletable": true
+    },
+    {
+      "id": "insarStation",
+      "selector": ".insar-station-pin, .insar-model-station",
+      "label": "InSAR Station",
+      "group": "InSAR",
+      "movable": false,
+      "resizable": false,
+      "shared": true,
+      "deletable": true
+    },
+    {
+      "id": "heroCross",
+      "selector": ".landing-copy > .eyebrow > .tiny-cross",
+      "label": "Hero Cross",
+      "group": "Decorations",
+      "movable": true,
+      "resizable": true,
+      "deletable": true,
+      "glyph": true,
+      "textKey": "heroCross"
+    },
+    {
+      "id": "hintSymbol",
+      "selector": ".landing-copy > .explore-hint > .hint-symbol",
+      "label": "Hint Symbol",
+      "group": "Decorations",
+      "movable": true,
+      "resizable": true,
+      "deletable": true,
+      "glyph": true,
+      "textKey": "hintSymbol"
+    },
+    {
+      "id": "coordinateCross",
+      "selector": ".scene-footer > .scene-coordinates > .coordinate-cross",
+      "label": "Coordinate Cross",
+      "group": "Decorations",
+      "movable": true,
+      "resizable": true,
+      "deletable": true,
+      "glyph": true,
+      "textKey": "coordinateCross"
+    },
+    {
+      "id": "footerArrow",
+      "selector": "#footer-data-notes > .navigation-arrow",
+      "label": "Footer Arrow",
+      "group": "Decorations",
+      "movable": true,
+      "resizable": true,
+      "deletable": true,
+      "glyph": true,
+      "retired": true
+    },
+    {
+      "id": "fitArrow",
+      "selector": "#fit-stations > .navigation-arrow",
+      "label": "Fit Arrow",
+      "group": "Decorations",
+      "movable": true,
+      "resizable": true,
+      "deletable": true,
+      "glyph": true,
+      "retired": true
+    },
+    {
+      "id": "downloadArrow",
+      "selector": "#download-data > .navigation-arrow",
+      "label": "Download Arrow",
+      "group": "Decorations",
+      "movable": true,
+      "resizable": true,
+      "deletable": true,
+      "glyph": true
+    },
+    {
+      "id": "pathArrowFirst",
+      "selector": ".observation-path > i:nth-of-type(1)",
+      "label": "Path Arrow First",
+      "group": "Decorations",
+      "movable": true,
+      "resizable": true,
+      "deletable": true,
+      "glyph": true
+    },
+    {
+      "id": "pathArrowSecond",
+      "selector": ".observation-path > i:nth-of-type(2)",
+      "label": "Path Arrow Second",
+      "group": "Decorations",
+      "movable": true,
+      "resizable": true,
+      "deletable": true,
+      "glyph": true
+    },
+    {
+      "id": "brandWord",
+      "selector": "[data-edit-key=\"brandWord\"]",
+      "label": "Brand Word",
+      "group": "Header",
+      "movable": true,
+      "resizable": true,
+      "textKey": "brandWord",
+      "deletable": true
+    },
+    {
+      "id": "previewLabel",
+      "selector": "[data-edit-key=\"previewLabel\"]",
+      "label": "Preview Label",
+      "group": "Header",
+      "movable": true,
+      "resizable": true,
+      "textKey": "previewLabel",
+      "deletable": true,
+      "retired": true
+    },
+    {
+      "id": "fitStationsLabel",
+      "selector": "[data-edit-key=\"fitStationsLabel\"]",
+      "label": "Fit Stations Label",
+      "group": "Stations",
+      "movable": true,
+      "resizable": true,
+      "textKey": "fitStationsLabel",
+      "deletable": true,
+      "retired": true
+    },
+    {
+      "id": "footerLocationLabel",
+      "selector": "[data-edit-key=\"footerLocationLabel\"]",
+      "label": "Footer Location Label",
+      "group": "Footer",
+      "movable": true,
+      "resizable": true,
+      "textKey": "footerLocationLabel",
+      "deletable": true
+    },
+    {
+      "id": "footerNotesLabel",
+      "selector": "[data-edit-key=\"footerNotesLabel\"]",
+      "label": "Footer Notes Label",
+      "group": "Footer",
+      "movable": true,
+      "resizable": true,
+      "textKey": "footerNotesLabel",
+      "deletable": true,
+      "retired": true
+    },
+    {
+      "id": "panelHomeLabel",
+      "selector": "[data-edit-key=\"panelHomeLabel\"]",
+      "label": "Panel Home Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "panelHomeLabel",
+      "deletable": true
+    },
+    {
+      "id": "pathLandscapeLabel",
+      "selector": "[data-edit-key=\"pathLandscapeLabel\"]",
+      "label": "Path Landscape Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "pathLandscapeLabel",
+      "deletable": true
+    },
+    {
+      "id": "selectedStationLabel",
+      "selector": "[data-edit-key=\"selectedStationLabel\"]",
+      "label": "Selected Station Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "selectedStationLabel",
+      "deletable": true
+    },
+    {
+      "id": "locateStationLabel",
+      "selector": "[data-edit-key=\"locateStationLabel\"]",
+      "label": "Locate Station Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "locateStationLabel",
+      "deletable": true
+    },
+    {
+      "id": "downloadDataLabel",
+      "selector": "[data-edit-key=\"downloadDataLabel\"]",
+      "label": "Download Data Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "downloadDataLabel",
+      "deletable": true
+    },
+    {
+      "id": "stationFieldLabel",
+      "selector": "[data-edit-key=\"stationFieldLabel\"]",
+      "label": "Station Field Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "stationFieldLabel",
+      "deletable": true
+    },
+    {
+      "id": "verticalComponentLabel",
+      "selector": "[data-edit-key=\"verticalComponentLabel\"]",
+      "label": "Vertical Component Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "verticalComponentLabel",
+      "deletable": true
+    },
+    {
+      "id": "eastComponentLabel",
+      "selector": "[data-edit-key=\"eastComponentLabel\"]",
+      "label": "East Component Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "eastComponentLabel",
+      "deletable": true
+    },
+    {
+      "id": "northComponentLabel",
+      "selector": "[data-edit-key=\"northComponentLabel\"]",
+      "label": "North Component Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "northComponentLabel",
+      "deletable": true
+    },
+    {
+      "id": "observationCountLabel",
+      "selector": "[data-edit-key=\"observationCountLabel\"]",
+      "label": "Observation Count Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "observationCountLabel",
+      "deletable": true
+    },
+    {
+      "id": "gnssLegendLabel",
+      "selector": "[data-edit-key=\"gnssLegendLabel\"]",
+      "label": "GNSS Legend Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "gnssLegendLabel",
+      "deletable": true
+    },
+    {
+      "id": "insarLegendLabel",
+      "selector": "[data-edit-key=\"insarLegendLabel\"]",
+      "label": "InSAR Legend Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "insarLegendLabel",
+      "deletable": true
+    },
+    {
+      "id": "uncertaintyLabel",
+      "selector": "[data-edit-key=\"uncertaintyLabel\"]",
+      "label": "Uncertainty Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "uncertaintyLabel",
+      "deletable": true
+    },
+    {
+      "id": "overlapLabel",
+      "selector": "[data-edit-key=\"overlapLabel\"]",
+      "label": "Overlap Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "overlapLabel",
+      "deletable": true
+    },
+    {
+      "id": "referenceDetailsLabel",
+      "selector": "[data-edit-key=\"referenceDetailsLabel\"]",
+      "label": "Reference Details Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "referenceDetailsLabel",
+      "deletable": true,
+      "retired": true
+    },
+    {
+      "id": "panelPreviewLabel",
+      "selector": "[data-edit-key=\"panelPreviewLabel\"]",
+      "label": "Panel Preview Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "panelPreviewLabel",
+      "deletable": true
+    },
+    {
+      "id": "panelDetailsLabel",
+      "selector": "[data-edit-key=\"panelDetailsLabel\"]",
+      "label": "Panel Details Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "panelDetailsLabel",
+      "deletable": true,
+      "retired": true
+    },
+    {
+      "id": "showStationsLabel",
+      "selector": "#show-stations > [data-edit-key]",
+      "label": "Show Stations Label",
+      "group": "Header",
+      "textKeys": [
+        "showStationsAll",
+        "showStationsCaldera",
+        "showStationsFallback"
+      ],
+      "movable": true,
+      "resizable": true,
+      "deletable": true,
+      "retired": true
+    },
+    {
+      "id": "pathViewLabel",
+      "selector": "#path-view > [data-edit-key]",
+      "label": "Path View Label",
+      "group": "GNSS",
+      "textKeys": [
+        "pathGnssLabel",
+        "pathInsarLabel"
+      ],
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "insarBackLabel",
+      "selector": "[data-edit-key=\"insarBackLabel\"]",
+      "label": "InSAR Back Label",
+      "group": "InSAR",
+      "textKey": "insarBackLabel",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "insarAcquisitionLabel",
+      "selector": "[data-edit-key=\"insarAcquisitionLabel\"]",
+      "label": "InSAR Acquisition Label",
+      "group": "InSAR",
+      "textKey": "insarAcquisitionLabel",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "insarDisplacementHeading",
+      "selector": "[data-edit-key=\"insarDisplacementHeading\"]",
+      "label": "InSAR Displacement Heading",
+      "group": "InSAR",
+      "textKey": "insarDisplacementHeading",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "insarReferenceHeading",
+      "selector": "[data-edit-key=\"insarReferenceHeading\"]",
+      "label": "InSAR Reference Heading",
+      "group": "InSAR",
+      "textKey": "insarReferenceHeading",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "insarDateMarkers",
+      "selector": ".time-diamond, .legend-insar",
+      "label": "InSAR Date Markers",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "shared": true,
+      "markerStyle": true,
+      "deletable": true
+    },
+    {
+      "id": "displacementScale",
+      "selector": "#vector-controls",
+      "label": "Displacement Scale",
+      "group": "Displacement arrows",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "arrowScaleStyle": true,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "horizontalArrow",
+      "selector": ".vector-values > span:first-child",
+      "label": "Horizontal Arrow",
+      "group": "Displacement arrows",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "arrowStyle": true,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "verticalArrow",
+      "selector": ".vector-values > span:last-child",
+      "label": "Vertical Arrow",
+      "group": "Displacement arrows",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "arrowStyle": true,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "gnssObsPoints",
+      "selector": ".legend-point",
+      "label": "GNSS Obs Points",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "pointStyle": true,
+      "deletable": true
+    },
+    {
+      "id": "gnssModelPoints",
+      "selector": ".legend-model",
+      "label": "GNSS Model Points",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "pointStyle": true,
+      "deletable": true
+    },
+    {
+      "id": "enkfToggleLabel",
+      "selector": "[data-edit-key=\"enkfToggleLabel\"]",
+      "label": "Enkf Toggle Label",
+      "group": "GNSS",
+      "movable": true,
+      "resizable": true,
+      "textKey": "enkfToggleLabel",
+      "deletable": true
+    },
+    {
+      "id": "insarObsLabel",
+      "selector": "[data-edit-key=\"insarObsLabel\"]",
+      "label": "InSAR Obs Label",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "textKey": "insarObsLabel",
+      "deletable": true
+    },
+    {
+      "id": "insarEnkfLabel",
+      "selector": "[data-edit-key=\"insarEnkfLabel\"]",
+      "label": "InSAR Enkf Label",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "textKey": "insarEnkfLabel",
+      "deletable": true
+    },
+    {
+      "id": "insarModelCard",
+      "selector": ".insar-model-card",
+      "label": "InSAR Model Card",
+      "group": "InSAR",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "insarDetailBackground",
+      "selector": ".insar-detail-shell",
+      "label": "InSAR Detail Background",
+      "group": "InSAR",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "insarComparisonKey",
+      "selector": ".insar-comparison-key",
+      "label": "InSAR Comparison Key",
+      "group": "InSAR",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "insarMapBackground",
+      "selector": ".insar-map",
+      "label": "InSAR Map Background",
+      "group": "InSAR",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "insarModelMapBackground",
+      "selector": ".insar-model-map",
+      "label": "InSAR Model Map Background",
+      "group": "InSAR",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "insarObsHeader",
+      "selector": ".insar-observation-card .insar-panel-heading",
+      "label": "InSAR Obs Header",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarObsCoordinates",
+      "selector": ".insar-observation-card .insar-map-coordinates",
+      "label": "InSAR Obs Coordinates",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarObsNorth",
+      "selector": ".insar-observation-card .insar-north",
+      "label": "InSAR Obs North",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarObsDistance",
+      "selector": ".insar-observation-card .insar-distance",
+      "label": "InSAR Obs Distance",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarObsStationLabel",
+      "selector": ".insar-observation-card  .insar-station-pin strong",
+      "label": "InSAR Obs Station Label",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarModelHeader",
+      "selector": ".insar-model-card .insar-panel-heading",
+      "label": "InSAR Model Header",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarModelCoordinates",
+      "selector": ".insar-model-card .insar-map-coordinates",
+      "label": "InSAR Model Coordinates",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarModelNorth",
+      "selector": ".insar-model-card .insar-north",
+      "label": "InSAR Model North",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarModelDistance",
+      "selector": ".insar-model-card .insar-distance",
+      "label": "InSAR Model Distance",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarModelStationLabel",
+      "selector": ".insar-model-card  .insar-model-station strong",
+      "label": "InSAR Model Station Label",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarDateHeading",
+      "selector": ".insar-detail-heading h2",
+      "label": "InSAR Date Heading",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarSubtitle",
+      "selector": ".insar-detail-subtitle",
+      "label": "InSAR Subtitle",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarReferenceBasis",
+      "selector": ".insar-map-summary > span",
+      "label": "InSAR Reference Basis",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarCoverageNote",
+      "selector": ".insar-coverage-note:not(.insar-model-fit-note)",
+      "label": "InSAR Coverage Note",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarModelFitNote",
+      "selector": ".insar-model-fit-note",
+      "label": "InSAR Model Fit Note",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarReferenceCaution",
+      "selector": ".insar-reference-caution",
+      "label": "InSAR Reference Caution",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarEmptyMark",
+      "selector": ".insar-empty-mark",
+      "label": "InSAR Empty Mark",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarEmptyHeading",
+      "selector": ".insar-model-status strong",
+      "label": "InSAR Empty Heading",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarEmptyDetail",
+      "selector": ".insar-empty-detail",
+      "label": "InSAR Empty Detail",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarResidualButton",
+      "selector": ".insar-residual-button",
+      "label": "InSAR Residual Button",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarResidualButtonLabel",
+      "selector": "[data-edit-key=\"insarResidualButtonLabel\"]",
+      "label": "InSAR Residual Button Label",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "textKey": "insarResidualButtonLabel",
+      "deletable": true
+    },
+    {
+      "id": "insarResidualCard",
+      "selector": ".insar-residual-card",
+      "label": "InSAR Residual Card",
+      "group": "InSAR",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "insarResidualMapBackground",
+      "selector": ".insar-residual-map",
+      "label": "InSAR Residual Map Background",
+      "group": "InSAR",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "insarResidualHeader",
+      "selector": ".insar-residual-card .insar-panel-heading",
+      "label": "InSAR Residual Header",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarResidualTitle",
+      "selector": "[data-edit-key=\"insarResidualTitle\"]",
+      "label": "InSAR Residual Title",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "textKey": "insarResidualTitle",
+      "deletable": true
+    },
+    {
+      "id": "insarResidualFormula",
+      "selector": ".insar-residual-formula",
+      "label": "InSAR Residual Formula",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarResidualCoordinates",
+      "selector": ".insar-residual-card .insar-map-coordinates",
+      "label": "InSAR Residual Coordinates",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarResidualStationLabel",
+      "selector": ".insar-residual-card .insar-model-station strong",
+      "label": "InSAR Residual Station Label",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarResidualNorth",
+      "selector": ".insar-residual-card .insar-north",
+      "label": "InSAR Residual North",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "insarResidualDistance",
+      "selector": ".insar-residual-card .insar-distance",
+      "label": "InSAR Residual Distance",
+      "group": "InSAR",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "mechanicsEntryButton",
+      "selector": "#open-mechanics",
+      "label": "Chamber button",
+      "group": "Terrain",
+      "movable": true,
+      "resizable": true,
+      "rotatable": false,
+      "deletable": true
+    },
+    {
+      "id": "mechanicsHeading",
+      "selector": ".mechanics-heading",
+      "label": "Magma heading",
+      "group": "Magma and failure",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "mechanicsControlBox",
+      "selector": "#mechanics-controls",
+      "label": "Magma controls",
+      "group": "Magma and failure",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "mechanicsCounter",
+      "selector": ".mechanics-readout",
+      "label": "Failure point count",
+      "group": "Magma and failure",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "mechanicsEntry",
+      "selector": "[data-edit-key=\"mechanicsEntry\"]",
+      "label": "mechanicsEntry",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "mechanicsEntry",
+      "deletable": true
+    },
+    {
+      "id": "mechanicsEyebrow",
+      "selector": "[data-edit-key=\"mechanicsEyebrow\"]",
+      "label": "mechanicsEyebrow",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "mechanicsEyebrow",
+      "deletable": true
+    },
+    {
+      "id": "mechanicsTitle",
+      "selector": "[data-edit-key=\"mechanicsTitle\"]",
+      "label": "mechanicsTitle",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "mechanicsTitle",
+      "deletable": true
+    },
+    {
+      "id": "mechanicsSubtitle",
+      "selector": "[data-edit-key=\"mechanicsSubtitle\"]",
+      "label": "mechanicsSubtitle",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "mechanicsSubtitle",
+      "deletable": true
+    },
+    {
+      "id": "mechanicsCountLabel",
+      "selector": "[data-edit-key=\"mechanicsCountLabel\"]",
+      "label": "mechanicsCountLabel",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "mechanicsCountLabel",
+      "deletable": true
+    },
+    {
+      "id": "mechanicsTfLabel",
+      "selector": "[data-edit-key=\"mechanicsTfLabel\"]",
+      "label": "mechanicsTfLabel",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "mechanicsTfLabel",
+      "deletable": true
+    },
+    {
+      "id": "mechanicsCfLabel",
+      "selector": "[data-edit-key=\"mechanicsCfLabel\"]",
+      "label": "mechanicsCfLabel",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "mechanicsCfLabel",
+      "deletable": true
+    },
+    {
+      "id": "mechanicsPressureLabel",
+      "selector": "[data-edit-key=\"mechanicsPressureLabel\"]",
+      "label": "mechanicsPressureLabel",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "mechanicsPressureLabel",
+      "deletable": true,
+      "retired": true
+    },
+    {
+      "id": "mechanicsMethodsLabel",
+      "selector": "[data-edit-key=\"mechanicsMethodsLabel\"]",
+      "label": "mechanicsMethodsLabel",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "mechanicsMethodsLabel",
+      "deletable": true,
+      "retired": true
+    },
+    {
+      "id": "mechanicsChamberLabel",
+      "selector": "[data-edit-key=\"mechanicsChamberLabel\"]",
+      "label": "mechanicsChamberLabel",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "mechanicsChamberLabel",
+      "deletable": true
+    },
+    {
+      "id": "mechanicsFailureLabel",
+      "selector": "[data-edit-key=\"mechanicsFailureLabel\"]",
+      "label": "mechanicsFailureLabel",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "mechanicsFailureLabel",
+      "deletable": true
+    },
+    {
+      "id": "mechanicsChamberMaterial",
+      "selector": "#mechanics-chamber-material",
+      "label": "Chamber: color and opacity",
+      "group": "Magma and failure",
+      "movable": false,
+      "resizable": false,
+      "pointStyle": true,
+      "volumeStyle": true,
+      "deletable": true
+    },
+    {
+      "id": "mechanicsFailureMaterial",
+      "selector": "#mechanics-failure-material",
+      "label": "Tensile: color, size and opacity",
+      "group": "Magma and failure",
+      "movable": false,
+      "resizable": false,
+      "pointStyle": true,
+      "deletable": true
+    },
+    {
+      "id": "mechanicsShearMaterial",
+      "selector": "#mechanics-shear-material",
+      "label": "Shear: color, size and opacity",
+      "group": "Magma and failure",
+      "movable": false,
+      "resizable": false,
+      "pointStyle": true,
+      "deletable": true
+    },
+    {
+      "id": "mechanicsShearLabel",
+      "selector": "[data-edit-key=\"mechanicsShearLabel\"]",
+      "label": "Shear legend text",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "mechanicsShearLabel",
+      "deletable": true
+    },
+    {
+      "id": "mechanicsBothLabel",
+      "selector": "[data-edit-key=\"mechanicsBothLabel\"]",
+      "label": "Combined failure button",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "mechanicsBothLabel",
+      "deletable": true
+    },
+    {
+      "id": "mechanicsCohesionLabel",
+      "selector": "[data-edit-key=\"mechanicsCohesionLabel\"]",
+      "label": "Shear cohesion label",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "mechanicsCohesionLabel",
+      "deletable": true
+    },
+    {
+      "id": "mechanicsModelLabel",
+      "selector": "[data-edit-key=\"mechanicsModelLabel\"]",
+      "label": "mechanicsModelLabel",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "mechanicsModelLabel",
+      "deletable": true,
+      "retired": true
+    },
+    {
+      "id": "mechanicsAllName",
+      "selector": "#mechanics-model",
+      "label": "all option name",
+      "group": "Magma and failure",
+      "movable": false,
+      "resizable": false,
+      "textKey": "mechanicsAllLabel",
+      "retired": true
+    },
+    {
+      "id": "mapToolbar",
+      "selector": ".scene-instrumentation",
+      "label": "Map toolbar",
+      "group": "Terrain",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "mapCompass",
+      "selector": ".scene-instrumentation .terrain-compass",
+      "label": "North compass",
+      "group": "Terrain",
+      "movable": false,
+      "resizable": false,
+      "rotatable": false,
+      "deletable": true,
+      "layoutLocked": true
+    },
+    {
+      "id": "mechanicsSnapshotDate",
+      "selector": "#mechanics-snapshot-date",
+      "label": "Failure snapshot month",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "failureSummary",
+      "selector": ".insar-failure-summary",
+      "label": "InSAR: failure extent panel",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "deletable": true
+    },
+    {
+      "id": "failureExtentLabel",
+      "selector": "[data-edit-key=\"failureExtentLabel\"]",
+      "label": "Failure extent heading",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "failureExtentLabel",
+      "deletable": true
+    },
+    {
+      "id": "failureDeepLabel",
+      "selector": "[data-edit-key=\"failureDeepLabel\"]",
+      "label": "Failure: deep label",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "failureDeepLabel",
+      "deletable": true
+    },
+    {
+      "id": "failureShallowLabel",
+      "selector": "[data-edit-key=\"failureShallowLabel\"]",
+      "label": "Failure: shallow label",
+      "group": "Magma and failure",
+      "movable": true,
+      "resizable": true,
+      "textKey": "failureShallowLabel",
+      "deletable": true
+    },
+    {
+      "id": "brandDivider",
+      "selector": ".brand-divider",
+      "label": "Header divider |",
+      "group": "Decorations",
+      "movable": true,
+      "resizable": true,
+      "deletable": true,
+      "rotatable": false
+    },
+    {
+      "id": "footerDivider",
+      "selector": ".footer-divider",
+      "label": "Footer divider |",
+      "group": "Decorations",
+      "movable": true,
+      "resizable": true,
+      "deletable": true,
+      "rotatable": false
+    },
+    {
+      "id": "coordinateDivider",
+      "selector": ".scene-coordinates > span:nth-child(2) > i",
+      "label": "Coordinate divider",
+      "group": "Decorations",
+      "movable": true,
+      "resizable": true,
+      "deletable": true,
+      "rotatable": false
+    },
+    {
+      "id": "vectorDate",
+      "selector": "#vector-date",
+      "label": "Displacement date",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "deletable": true,
+      "rotatable": false,
+      "layoutLocked": true
+    },
+    {
+      "id": "vectorScrubber",
+      "selector": "#vector-scrubber",
+      "label": "Displacement slider",
+      "group": "GNSS",
+      "movable": false,
+      "resizable": false,
+      "deletable": true,
+      "rotatable": false,
+      "layoutLocked": true
+    }
+  ]
+}
