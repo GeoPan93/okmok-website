@@ -1,6 +1,6 @@
 .immersive-page {
   --scene-background: #f3f6f0;
-  --station-panel-width: clamp(500px, 46vw, 720px);
+  --station-panel-width: clamp(360px, 46vw, 920px);
   background: var(--scene-background);
 }
 .immersive-page .landing-stage { background: var(--scene-background); min-height: 0; }
@@ -22,7 +22,7 @@
   animation: none;
 }
 .immersive-page.mechanics-open.gnss-open,
-.immersive-page.mechanics-open.gnss-open:has(.linked-panel.showing-insar) { --station-panel-width: clamp(500px, 46vw, 720px); }
+.immersive-page.mechanics-open.gnss-open:has(.linked-panel.showing-insar) { --station-panel-width: clamp(360px, 46vw, 920px); }
 .immersive-page .linked-panel :is(.panel-header, .observation-path, .panel-bottom, .panel-body) {
   background: transparent;
   border-color: transparent;
@@ -41,11 +41,11 @@
   gap: 10px;
 }
 .immersive-page .linked-panel #observations[hidden] { display: none; }
-.immersive-page .linked-panel .station-heading { flex: 0 0 auto; min-height: 82px; gap: 12px; }
-.immersive-page .linked-panel .station-heading h2 { margin: 8px 0; }
+.immersive-page .linked-panel .station-heading { flex: 0 0 auto; min-height: clamp(60px, calc(16dvh - 62px), 82px); gap: 12px; }
+.immersive-page .linked-panel .station-heading h2 { margin: 8px 0; font-size: clamp(30px, calc(9dvh - 38px), 43px); }
 .immersive-page .linked-panel .station-actions { flex-shrink: 0; }
 .immersive-page .linked-panel .station-coverage { flex: 0 0 auto; margin: 0; }
-.immersive-page .linked-panel .observation-card { display: flex; flex-direction: column; flex: 1 0 460px; min-height: 460px; }
+.immersive-page .linked-panel .observation-card { display: flex; flex-direction: column; flex: 1 0 clamp(370px, calc(30dvh + 190px), 460px); min-height: clamp(370px, calc(30dvh + 190px), 460px); }
 .immersive-page .linked-panel :is(.chart-controls, .vector-controls, .chart-summary, .chart-footer) { flex-shrink: 0; }
 .immersive-page .linked-panel .chart-controls { padding: 12px 14px 0; gap: 8px; }
 .immersive-page .linked-panel .vector-controls { margin: 10px 14px 0; }
@@ -58,17 +58,7 @@
 .immersive-page .scene-coordinates { min-width: 0; }
 .immersive-page .network-heading { max-width: calc(100% - var(--station-panel-width) - 64px); }
 .immersive-page.network-overview .network-heading { max-width: calc(100% - 12%); }
-@media (min-width: 901px) and (max-height: 800px) {
-  .immersive-page .linked-panel .panel-bottom { display: none; }
-  .immersive-page .linked-panel .station-heading { min-height: 66px; }
-  .immersive-page .linked-panel .station-heading h2 { font-size: 34px; margin: 5px 0; }
-  .immersive-page .linked-panel .observation-card { min-height: 430px; flex-basis: 430px; }
-  .immersive-page .linked-panel .vector-controls { padding-block: 8px; }
-}
 @media (max-width: 1100px) {
-  .immersive-page { --station-panel-width: 52vw; }
-  .immersive-page.mechanics-open.gnss-open,
-.immersive-page.mechanics-open.gnss-open:has(.linked-panel.showing-insar) { --station-panel-width: 52vw; }
   .immersive-page .scene-instrumentation .terrain-tools { gap: 6px; }
   .immersive-page .landing-copy h1 { font-size: clamp(54px, 8vw, 88px); }
 }
@@ -89,7 +79,7 @@
   .immersive-page .linked-panel .panel-header { height: 44px; min-height: 44px; flex-basis: 44px; }
   .immersive-page .linked-panel .panel-bottom { display: none; }
   .immersive-page .linked-panel .station-heading { min-height: 65px; }
-  .immersive-page .linked-panel .observation-card { min-height: 430px; flex-basis: 430px; }
+  .immersive-page .linked-panel .observation-card { min-height: 390px; flex-basis: 390px; }
   .immersive-page .linked-panel:not(.showing-insar) #observations { padding-block: 10px; gap: 8px; }
   .immersive-page .linked-panel .station-heading h2 { margin-block: 5px; }
   .immersive-page .linked-panel .chart-controls { padding-top: 8px; gap: 6px; }
@@ -145,3 +135,25 @@
 .immersive-page .linked-panel .insar-color-labels { color: #5d7155; }
 .immersive-page .linked-panel .insar-color-labels > span:nth-child(2) { color: #4e6546; }
 .immersive-page .linked-panel .insar-map-summary > span { color: #65755c; }
+
+.immersive-page .landing-stage { height: 100dvh; }
+.immersive-page .linked-panel .station-heading > div:first-child { min-width: 0; }
+.immersive-page .linked-panel .chart-controls > label { min-width: 0; }
+.immersive-page .linked-panel .chart-controls select { max-width: 100%; }
+@media (max-width: 900px) and (orientation: portrait) {
+  .immersive-page .linked-panel .station-heading { flex-wrap: wrap; gap: 6px; }
+  .immersive-page .linked-panel .station-actions { margin-left: auto; max-width: 100%; flex-wrap: wrap; }
+  .immersive-page .linked-panel #observations .chart-wrap { min-height: 150px; flex-basis: 150px; }
+  .immersive-page .linked-panel .chart-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .immersive-page .linked-panel .range-select-label { grid-column: 1 / -1; }
+  .immersive-page .linked-panel .range-select-label select { width: 100%; }
+  .immersive-page .linked-panel .chart-summary { gap: 8px; }
+  .immersive-page .linked-panel .chart-summary > div:first-child { min-width: 0; }
+  .immersive-page .linked-panel .chart-summary-right { flex-shrink: 0; }
+  .immersive-page .linked-panel .chart-summary h4 { overflow-wrap: anywhere; }
+  .immersive-page .linked-panel .chart-footer { flex-wrap: wrap; }
+  .immersive-page .linked-panel #date-range { white-space: normal; }
+}
+
+.immersive-page .scene-instrumentation { pointer-events: none; }
+.immersive-page .scene-instrumentation button { pointer-events: auto; }

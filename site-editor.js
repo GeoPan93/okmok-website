@@ -1,5 +1,5 @@
 import { createColorPicker } from './color-picker.js';
-import { createDesignStyler } from './design-styles.js';
+import { createDesignStyler } from './design-styles.js?v=698e66f46f16';
 import { createTextLayer, currentTextView } from './custom-text.js';
 import { createEditorPositioner } from './editor-position.js';
 

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03-fixed-reference-viewport",
+  "version": "2026-12-03-fullscreen-responsive",
   "frozen": true,
   "files": [
     {
@@ -5169,8 +5169,8 @@
     },
     {
       "file": "design-styles.js",
-      "bytes": 11316,
-      "sha256": "b07aee837ad3c02e20aba75f9ac4c8b215e9f9231e81990cca2faeae6aa3aa3c"
+      "bytes": 11674,
+      "sha256": "698e66f46f16468c63b5ebeb809f6ecc413123dfca0ef99e2544ffd26dc02c51"
     },
     {
       "file": "displacement-arrows.js",
@@ -5199,8 +5199,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 1877,
-      "sha256": "aaa94268bd6cdb563aebf38e764488ff0767b9ed556339c74b3763714677f523"
+      "bytes": 1876,
+      "sha256": "94cae09d51a56c057bd1bbc88a64c995cc016a282e382b9771f7214c63eced42"
     },
     {
       "file": "insar-residual.js",
@@ -5245,7 +5245,7 @@
     {
       "file": "scene.html",
       "bytes": 53440,
-      "sha256": "535283b3fd3f7a37779c870a44a0cf4ad7410ca0b914c7972d67858e50b6e8e3"
+      "sha256": "dcce02f722db63d25740b57c1c44726aa09d4023702752bfaf11ee055e8ee89e"
     },
     {
       "file": "site-editor.css",
@@ -5254,13 +5254,13 @@
     },
     {
       "file": "site-editor.js",
-      "bytes": 56648,
-      "sha256": "d7e046058bab9d261d8ef7296e97665f4692ee979f15c06910236de43a6e0994"
+      "bytes": 56663,
+      "sha256": "76e7f99e517cfc8f025bc3f1a0ed8d3fa0687dd6bb30372344479ac9be8c7a9b"
     },
     {
       "file": "stable-layout.css",
-      "bytes": 8716,
-      "sha256": "76b6c831184b4eed2cef3a376ce7906483d1b3949895220da5ed41c533e6b20d"
+      "bytes": 9682,
+      "sha256": "45667e8002a040634017a6a030e36e8b9dd4fbcb5fc973c0cb687cc1cbee8e05"
     },
     {
       "file": "start_website.py",
@@ -5334,17 +5334,17 @@
     },
     {
       "file": "viewport-frame.css",
-      "bytes": 398,
-      "sha256": "a8cf731ed8c9f64e69a7a41d4a662e33af553e9479a9e5d8a0feb24d100032be"
+      "bytes": 395,
+      "sha256": "a4fc37ca24f75d0cd13fc815d2d8e9c01f516a29fa9346389a518dd8d44e83b5"
     },
     {
       "file": "viewport-frame.js",
-      "bytes": 1572,
-      "sha256": "512c5359c3387da21aa7294c490e4deeb85b3a4367f7c7744c2b47508c13e40c"
+      "bytes": 874,
+      "sha256": "41fc73ac82da49209c06f048702a7f4023bc8855b5ac7bf01fae44c2a882c46c"
     }
   ],
   "fileCount": 1068,
-  "totalBytes": 130955092,
+  "totalBytes": 130955729,
   "scope": "Static display assets and saved design. No raw research archives or local editor API.",
   "source": "website/dist",
   "transformations": [
@@ -5358,13 +5358,17 @@
     "Preserve a fixed 1440 by 900 scene and uniformly scale it to other screens",
     "Synchronize outer shared routes and inner scene routes",
     "Finish panel closure synchronously and cancel superseded chamber selection work",
-    "Use identical versioned app module URLs for HTML and mechanics imports to initialize the map once"
+    "Use identical versioned app module URLs for HTML and mechanics imports to initialize the map once",
+    "Replace fixed reference letterboxing with a full-screen responsive viewport",
+    "Interpolate desktop panel sizing and inherit saved appearance on compact screens without desktop offsets",
+    "Version the saved design module import to refresh cached appearance reliably"
   ],
   "scientificExecution": "Existing archives verified; no scientific rerun.",
   "approvedDesignSha256": "8de5a414cf1f8e00c7c74995414de1eae6aef09064c9b04311734fefa4a49c8a",
-  "referenceViewport": {
-    "width": 1440,
-    "height": 900,
-    "adaptation": "Uniform contain scaling with centered matching margins"
+  "layout": {
+    "mode": "Full-screen responsive viewport",
+    "desktop": "Side panel",
+    "compactPortrait": "Bottom panel",
+    "savedAppearance": "Shared across screens; offsets remain layout-specific"
   }
 }

@@ -207,7 +207,9 @@ export function createDesignStyler(registryArray,fontsMap = {}) {
     const layout = plainObject(design?.[nextBreakpoint]) ? design[nextBreakpoint] : {};
     const rules = [];
     for (const target of registry) {
-      const style = cleanStyle(own(layout,target.id) ? layout[target.id] : null,target);
+      const desktopStyle = cleanStyle(design?.desktop?.[target.id],target);
+      const sharedAppearance = nextBreakpoint === 'mobile' ? Object.fromEntries(Object.entries(desktopStyle).filter(([key]) => !['x','y','width','height','rotate','zIndex','fontSize','letterSpacing','lineHeight','paddingX','paddingY'].includes(key))) : {};
+      const style = {...sharedAppearance,...cleanStyle(own(layout,target.id) ? layout[target.id] : null,target)};
       const rule = styleRules(target,style,fontsMap);
       if (rule) rules.push(rule);
     }
