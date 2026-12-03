@@ -1,0 +1,15 @@
+Okmok Website
+
+Extract the entire ZIP before opening the website.
+
+macOS: double-click Start Website.command.
+Windows: install Python 3 if needed, then double-click Start Website.bat.
+Other systems with Python 3: run python3 start_website.py from this folder.
+
+Your browser opens automatically. Keep the launcher window open while viewing. Close it or press Control+C when finished. The server listens only on this computer and uses an available port.
+
+Do not open index.html directly. Browser security prevents JavaScript modules and data files from loading correctly over file://.
+
+All website data, images, fonts and libraries are included. This local copy needs no GitHub login and makes no external asset requests.
+
+Public website: https://geopan93.github.io/okmok-website/

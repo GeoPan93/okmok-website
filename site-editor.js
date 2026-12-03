@@ -19,6 +19,8 @@ const migrate = value => ({...clone(value),schemaVersion:3,design:clone(value.de
 const mobileQuery = matchMedia('(max-width:900px) and (orientation:portrait)');
 const breakpoint = () => mobileQuery.matches ? 'mobile' : 'desktop';
 const isLocal = false;
+const publishedDesignNode=document.querySelector('#published-design');
+const publishedDesign=publishedDesignNode?JSON.parse(publishedDesignNode.textContent):null;
 const textNodes = new Map([...document.querySelectorAll('[data-edit-key]')].map(node=>[node.dataset.editKey,node]));
 const originalText = Object.fromEntries([...textNodes].map(([key,node])=>{const copy=node.cloneNode(true);copy.querySelectorAll('br').forEach(br=>br.replaceWith('\n'));return [key,copy.textContent];}));
 const textLayer=createTextLayer(),boundTextNodes=new WeakSet();
@@ -577,8 +579,8 @@ function createEditor() {
   discoverTargets();updateState();
 }
 
-try {const data=await fetch('data/design-targets.json',{cache:'no-cache'}).then(r=>r.json());registry=data.targets.filter(entry=>entry.retired!==true);baseRegistry=registry;byId=new Map(registry.map(item=>[item.id,item]));styler=createDesignStyler(registry,fonts);}catch(error){console.warn('Design registry unavailable.',error);}
-try {const response=await fetch('data/site-content.json',{cache:'no-cache'});if(response.ok){const value=await response.json();if(valid(value)){content=migrate(value);saved=clone(content);}}}catch{/* The original page remains readable. */}
+try {const data=publishedDesign?.registry ?? await fetch('data/design-targets.json',{cache:'no-cache'}).then(r=>r.json());registry=data.targets.filter(entry=>entry.retired!==true);baseRegistry=registry;byId=new Map(registry.map(item=>[item.id,item]));styler=createDesignStyler(registry,fonts);}catch(error){console.warn('Design registry unavailable.',error);}
+try {const value=publishedDesign?.content ?? await fetch('data/site-content.json',{cache:'no-cache'}).then(response=>response.ok?response.json():null);if(valid(value)){content=migrate(value);saved=clone(content);}}catch{}
 checkpoint=clone(content);applyContent();
 const refresh=()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{applyStyles();discoverTargets();refreshInspector();});};
 window.addEventListener('scroll',()=>{if(editing&&!gesture)moveable?.updateRect();},{capture:true,passive:true});

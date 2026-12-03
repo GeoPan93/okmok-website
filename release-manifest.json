@@ -1,7 +1,22 @@
 {
-  "version": "2026-12-03-final",
+  "version": "2026-12-03-saved-visibility-and-local-launcher",
   "frozen": true,
   "files": [
+    {
+      "file": "START_HERE.txt",
+      "bytes": 779,
+      "sha256": "d7fc679d734aba7a5ebdf94a30c92e4e0c1806c9d19e934e44eb5e1d1887031c"
+    },
+    {
+      "file": "Start Website.bat",
+      "bytes": 162,
+      "sha256": "4b18bedc5905db129e2eb2da21889945a6fd376ae3b84062cac9299aa440548a"
+    },
+    {
+      "file": "Start Website.command",
+      "bytes": 91,
+      "sha256": "0dd5824840333cbbb2aae61c09d13fd9900b881f1ae58929807fcbc56fae5e1e"
+    },
     {
       "file": "app.js",
       "bytes": 48818,
@@ -5184,8 +5199,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 14920,
-      "sha256": "19bbfcf69484322240f4b6e490c4c85cc8b3db26f096ff8becc76fe4380b0c43"
+      "bytes": 53440,
+      "sha256": "5250030fc828b88d8394fab69701e014ebddcc7b486c3b029b29a1563c5a0190"
     },
     {
       "file": "insar-residual.js",
@@ -5229,18 +5244,23 @@
     },
     {
       "file": "site-editor.css",
-      "bytes": 18964,
-      "sha256": "e3e9bea1868bce4d2bbc3955bfeec96c09d8b14491e3c9fa3c01051a1793cbb2"
+      "bytes": 19023,
+      "sha256": "6b0fd715c674eff8ebc98fd602bc746420854040f1a2edbf96ca270df41c1c43"
     },
     {
       "file": "site-editor.js",
-      "bytes": 56474,
-      "sha256": "595d2965ecebbdd62c9c48921f481097619c25f3ddbdf7084526410dd27d20c8"
+      "bytes": 56648,
+      "sha256": "d7e046058bab9d261d8ef7296e97665f4692ee979f15c06910236de43a6e0994"
     },
     {
       "file": "stable-layout.css",
       "bytes": 8716,
       "sha256": "76b6c831184b4eed2cef3a376ce7906483d1b3949895220da5ed41c533e6b20d"
+    },
+    {
+      "file": "start_website.py",
+      "bytes": 1160,
+      "sha256": "0f18b76fd34e427bf872d4dcb465c48df094e1587a6badf57c5b1ee5620a411e"
     },
     {
       "file": "station-displacement.js",
@@ -5308,14 +5328,18 @@
       "sha256": "209e6a9656e364d54dc5cd5487962e42f0016ff32493e778db1bf74d0f1952f3"
     }
   ],
-  "fileCount": 1061,
-  "totalBytes": 130909578,
+  "fileCount": 1065,
+  "totalBytes": 130950523,
   "scope": "Static display assets and saved design. No raw research archives or local editor API.",
   "source": "website/dist",
   "transformations": [
     "Disable editor UI while retaining saved design application",
     "Replace one machine-specific notebook provenance prefix with a project-relative path",
-    "Include the latest user-saved hidden brandDivider setting"
+    "Include the latest user-saved hidden brandDivider setting",
+    "Freeze approved saved text and hidden selectors in HTML before first paint",
+    "Embed approved design and target registry in the public HTML",
+    "Version stylesheet and script URLs by content hash",
+    "Include loopback-only download launchers and a file:// startup explanation"
   ],
   "scientificExecution": "Existing archives verified; no scientific rerun.",
   "approvedDesignSha256": "8de5a414cf1f8e00c7c74995414de1eae6aef09064c9b04311734fefa4a49c8a"
