@@ -517,6 +517,10 @@ const insarViewer = createInsarViewer($('#insar-detail'), { getStations: () => s
 let lastInsarEpoch = null;
 let panelOpener = null;
 let recordScrollTop = 0;
+function setRoute(hash) {
+  if (location.hash !== hash) history.replaceState(null, '', hash);
+  if (parent !== window) parent.postMessage({type:'okmok-route', hash}, location.origin);
+}
 function setNetworkOverview(enabled) {
   if (enabled) document.dispatchEvent(new CustomEvent('okmok-leave-mechanics'));
   if (enabled && !state.terrainInteractive) { openPanel('gnss'); return; }
@@ -543,7 +547,7 @@ function openPanel(id = 'gnss', source = null) {
   $('#network-readout').hidden = false;
   if (!state.detail) { $('#observations').hidden = false; $('#insar-detail').hidden = true; $('#panel-title').textContent = 'GNSS observations'; }
   if (!exploreDialog.open) exploreDialog.show();
-  history.replaceState(null, '', '#gnss');
+  setRoute('#gnss');
   if (!chamber) state.viewer?.setStationMode(true);
   showStations(true);
   if (state.station) state.viewer?.setSelectedStation(state.station.id);
@@ -575,7 +579,7 @@ async function openAcquisition(epoch) {
   $('.panel-body').scrollTop = 0;
   await insarViewer.show(epoch, { station: state.station, manifest: state.insar, model:modelAcquisition(state.models,epoch), modelIdentity:insarModelIdentity(state.models), modelUnavailableReason:state.models?.insar?.unsupportedEpochs?.find(item => item.id === epoch.id)?.reason || '' });
 }
-function closePanel() { if (exploreDialog.open) exploreDialog.close(); }
+function closePanel() { if (exploreDialog.open) exploreDialog.close(); finishPanelClose(); }
 $$('[data-open-panel]').forEach(button => button.addEventListener('click', event => { event.preventDefault(); openPanel('gnss', button); }));
 $('#show-stations').addEventListener('click', () => setNetworkOverview(!state.networkOverview));
 $('.immersive-header .brand').addEventListener('click', event => { event.preventDefault(); closePanel(); setNetworkOverview(false); });
@@ -590,7 +594,8 @@ $('#browse-insar').addEventListener('click', () => {
   const closest=previous||epochs.reduce((best,epoch)=>Math.abs(date(epoch.date).getTime()-selectedDate)<Math.abs(date(best.date).getTime()-selectedDate)?epoch:best);
   openAcquisition(closest);
 });
-exploreDialog.addEventListener('close', () => {
+function finishPanelClose() {
+  if (exploreDialog.open || state.panel === null) return;
   if (isMechanicsOpen()) state.viewer?.setView();
   state.panel = null;
   state.detail = null;
@@ -603,9 +608,10 @@ exploreDialog.addEventListener('close', () => {
   $('#network-readout').hidden = true;
   setNetworkOverview(false);
   if (!isMechanicsOpen()) state.viewer?.setStationMode(false);
-  history.replaceState(null, '', '#overview');
+  setRoute('#overview');
   if (panelOpener?.isConnected && !panelOpener.closest('#explore-dialog')) panelOpener.focus({ preventScroll: true });
-});
+}
+exploreDialog.addEventListener('close', finishPanelClose);
 window.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
   if (!$('#insar-date-picker').hidden && !state.detail) { closeAcquisitionList(); event.preventDefault(); }
@@ -621,8 +627,16 @@ document.addEventListener('okmok-open-failure-acquisition', event => {
 });
 document.addEventListener('okmok-mechanics-opened', () => requestAnimationFrame(updateChart));
 document.addEventListener('okmok-mechanics-closed', () => { state.viewer?.setStationMode(state.panel === 'gnss' || state.networkOverview); });
-window.addEventListener('hashchange', () => { if (location.hash === '#gnss') openPanel(); else { closePanel(); setNetworkOverview(false); } });
+function navigateRoute(hash) {
+  if (hash === '#gnss') { if (!exploreDialog.open) openPanel(); else setRoute('#gnss'); }
+  else { closePanel(); setNetworkOverview(false); setRoute('#overview'); }
+}
+window.addEventListener('hashchange', () => navigateRoute(location.hash));
+window.addEventListener('message', event => {
+  if (parent === window || event.source !== parent || event.origin !== location.origin || event.data?.type !== 'okmok-navigate') return;
+  if (['#overview', '#gnss'].includes(event.data.hash)) navigateRoute(event.data.hash);
+});
 updateStationNavigation();
 updateObservationPath();
 if (location.hash === '#gnss') openPanel();
-else history.replaceState(null, '', '#overview');
+else setRoute('#overview');

@@ -1,5 +1,5 @@
 import { loadFailureCatalogue, snapshotForAcquisition, datedFailureFrame, failureMonthLabel, setFailureSelection } from './failure-snapshots.js';
-import { terrainReady } from './app.js';
+import { terrainReady } from './app.js?v=721d05c44e19';
 
 const $ = selector => document.querySelector(selector);
 const panel = $('#mechanics-panel');
@@ -112,6 +112,7 @@ async function open({focus = true, showAcquisition = false} = {}) {
 
 function close({ restoreFocus = true } = {}) {
   openVersion++;
+  acquisitionVersion++;
   panel.hidden = true;
   document.body.classList.remove('mechanics-open');
   $('#open-mechanics').classList.remove('selected');
@@ -124,7 +125,7 @@ function close({ restoreFocus = true } = {}) {
 }
 
 $('#open-mechanics').addEventListener('click', () => open({showAcquisition:true}));
-document.querySelectorAll('[data-terrain-mode]').forEach(button => button.addEventListener('click', () => { if (!panel.hidden) close({restoreFocus:false}); }, true));
+document.querySelectorAll('[data-terrain-mode]').forEach(button => button.addEventListener('click', () => { acquisitionVersion++;if (!panel.hidden) close({restoreFocus:false}); }, true));
 $('#close-mechanics').addEventListener('click', close);
 $('#mechanics-reset').addEventListener('click', () => viewer?.focusMechanics());
 strengthSelect.addEventListener('change', () => { strengthIndex = Number(strengthSelect.value); strengthIndices[kind === 'cf' ? 'cf' : 'tf'] = strengthIndex; updateFrame(); if (panel.hidden) open({focus:false}); });
@@ -148,7 +149,7 @@ document.addEventListener('okmok-insar-selected', async event => {
   }
 });
 window.addEventListener('site-design-change', updateAppearance);
-document.addEventListener('okmok-leave-mechanics', () => { if (!panel.hidden) close({restoreFocus:false}); });
+document.addEventListener('okmok-leave-mechanics', () => { acquisitionVersion++;if (!panel.hidden) close({restoreFocus:false}); });
 $('.immersive-header .brand').addEventListener('click', () => { currentEpoch = null;acquisitionVersion++;if (!panel.hidden) close({restoreFocus:false}); }, true);
 window.addEventListener('keydown', event => {
   if (panel.hidden || $('#explore-dialog').open || document.body.classList.contains('site-editing')) return;

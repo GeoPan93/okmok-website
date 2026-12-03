@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03-saved-visibility-and-local-launcher",
+  "version": "2026-12-03-fixed-reference-viewport",
   "frozen": true,
   "files": [
     {
@@ -19,8 +19,8 @@
     },
     {
       "file": "app.js",
-      "bytes": 48818,
-      "sha256": "268d63e2b6ede7f68020f140b726ea0a9ef752fb9b266e0cb3098d88d15f3127"
+      "bytes": 49459,
+      "sha256": "721d05c44e19e53dc69b0648ef0e4df270c6ce28b5bb984943a813d799240364"
     },
     {
       "file": "arrow-appearance.js",
@@ -5199,8 +5199,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 53440,
-      "sha256": "5250030fc828b88d8394fab69701e014ebddcc7b486c3b029b29a1563c5a0190"
+      "bytes": 1877,
+      "sha256": "aaa94268bd6cdb563aebf38e764488ff0767b9ed556339c74b3763714677f523"
     },
     {
       "file": "insar-residual.js",
@@ -5234,13 +5234,18 @@
     },
     {
       "file": "mechanics.js",
-      "bytes": 9208,
-      "sha256": "ac4e1690afd1b98317b1d56b47ce506ac60fc36ab0219bbb32dace34768db931"
+      "bytes": 9289,
+      "sha256": "4a70ad76903f37579597c69689ab8d113f84401aadebe8adad2ba5ed83b764bf"
     },
     {
       "file": "model-series.js",
       "bytes": 3201,
       "sha256": "1dd376c8daa3965a60d7f8f6a460139c1ada84d9f583f1a88e80f48ab1406e53"
+    },
+    {
+      "file": "scene.html",
+      "bytes": 53440,
+      "sha256": "535283b3fd3f7a37779c870a44a0cf4ad7410ca0b914c7972d67858e50b6e8e3"
     },
     {
       "file": "site-editor.css",
@@ -5326,10 +5331,20 @@
       "file": "vendor/selecto.min.js.map",
       "bytes": 89069,
       "sha256": "209e6a9656e364d54dc5cd5487962e42f0016ff32493e778db1bf74d0f1952f3"
+    },
+    {
+      "file": "viewport-frame.css",
+      "bytes": 398,
+      "sha256": "a8cf731ed8c9f64e69a7a41d4a662e33af553e9479a9e5d8a0feb24d100032be"
+    },
+    {
+      "file": "viewport-frame.js",
+      "bytes": 1572,
+      "sha256": "512c5359c3387da21aa7294c490e4deeb85b3a4367f7c7744c2b47508c13e40c"
     }
   ],
-  "fileCount": 1065,
-  "totalBytes": 130950523,
+  "fileCount": 1068,
+  "totalBytes": 130955092,
   "scope": "Static display assets and saved design. No raw research archives or local editor API.",
   "source": "website/dist",
   "transformations": [
@@ -5339,8 +5354,17 @@
     "Freeze approved saved text and hidden selectors in HTML before first paint",
     "Embed approved design and target registry in the public HTML",
     "Version stylesheet and script URLs by content hash",
-    "Include loopback-only download launchers and a file:// startup explanation"
+    "Include loopback-only download launchers and a file:// startup explanation",
+    "Preserve a fixed 1440 by 900 scene and uniformly scale it to other screens",
+    "Synchronize outer shared routes and inner scene routes",
+    "Finish panel closure synchronously and cancel superseded chamber selection work",
+    "Use identical versioned app module URLs for HTML and mechanics imports to initialize the map once"
   ],
   "scientificExecution": "Existing archives verified; no scientific rerun.",
-  "approvedDesignSha256": "8de5a414cf1f8e00c7c74995414de1eae6aef09064c9b04311734fefa4a49c8a"
+  "approvedDesignSha256": "8de5a414cf1f8e00c7c74995414de1eae6aef09064c9b04311734fefa4a49c8a",
+  "referenceViewport": {
+    "width": 1440,
+    "height": 900,
+    "adaptation": "Uniform contain scaling with centered matching margins"
+  }
 }
