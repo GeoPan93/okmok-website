@@ -1,5 +1,5 @@
 import { loadFailureCatalogue, snapshotForAcquisition, datedFailureFrame, failureMonthLabel, setFailureSelection } from './failure-snapshots.js';
-import { terrainReady } from './app.js?v=721d05c44e19';
+import { terrainReady } from './app.js?v=8434be8a7230';
 
 const $ = selector => document.querySelector(selector);
 const panel = $('#mechanics-panel');

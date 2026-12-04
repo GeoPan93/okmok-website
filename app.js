@@ -281,20 +281,31 @@ function drawChart(rows,modelRows = []) {
   const axisInk = chartStyle.getPropertyValue('--chart-axis-ink').trim() || '#95a09d';
   const gridInk = chartStyle.getPropertyValue('--chart-grid-ink').trim() || '#edf1ef';
   const zeroInk = chartStyle.getPropertyValue('--chart-zero-ink').trim() || '#dce6e0';
-  ctx.font = `${mobile ? 8 : 9}px ${chartFont}`;
+  const axisFontSize = mobile ? 10 : 11;
+  ctx.font = `${axisFontSize}px ${chartFont}`;
   ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
   for (let tick = yMin; tick <= yMax + step * .01; tick += step) {
     const py = y(tick); ctx.strokeStyle = Math.abs(tick) < step / 100 ? zeroInk : gridInk; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(plot.x, py); ctx.lineTo(plot.x + plot.width, py); ctx.stroke();
     ctx.fillStyle = axisInk; ctx.fillText(number(Math.abs(tick) < step / 100 ? 0 : Number(tick.toFixed(2))), plot.x - 12, py);
   }
-  ctx.fillStyle = axisInk; ctx.textAlign = 'left'; ctx.font = `8px ${chartFont}`; ctx.fillText('mm', plot.x - 25, 9);
-  const ticks = mobile ? 3 : 5;
-  for (let i = 0; i <= ticks; i++) {
-    const time = tMin + (tMax - tMin) * i / ticks; const d = new Date(time);
-    const label = d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-    ctx.textAlign = i === 0 ? 'left' : i === ticks ? 'right' : 'center'; ctx.fillStyle = axisInk;
-    ctx.fillText(label, x(time), plot.y + plot.height + (hasDateOnly ? 48 : 22));
+  ctx.fillStyle = axisInk; ctx.textAlign = 'left'; ctx.fillText('mm', plot.x - 25, 9);
+  let ticks = mobile ? 3 : 5;
+  let timeTicks;
+  while (ticks >= 1) {
+    timeTicks = Array.from({length:ticks + 1}, (_,i) => {
+      const time = tMin + (tMax - tMin) * i / ticks;
+      const label = new Date(time).toLocaleDateString('en-GB', { month:'short', year:'numeric', timeZone:'UTC' });
+      const width = ctx.measureText(label).width;
+      const left = x(time) - (i === 0 ? 0 : i === ticks ? width : width / 2);
+      return {label,time,left,right:left + width,align:i === 0 ? 'left' : i === ticks ? 'right' : 'center'};
+    });
+    if (ticks === 1 || timeTicks.every((tick,i) => i === 0 || tick.left >= timeTicks[i - 1].right + 8)) break;
+    ticks -= 1;
+  }
+  for (const tick of timeTicks) {
+    ctx.textAlign = tick.align; ctx.fillStyle = axisInk;
+    ctx.fillText(tick.label, x(tick.time), plot.y + plot.height + (hasDateOnly ? 48 : 22));
   }
   ctx.save(); ctx.beginPath(); ctx.rect(plot.x - 3, plot.y - 3, plot.width + 6, plot.height + 6); ctx.clip();
   const points = rows.map(row => ({ x: x(date(row[0]).getTime()), y: y(row[c.index]), row }));
