@@ -77,6 +77,8 @@ export async function initTerrain({
   let framingIntent = null;
   let dragging = false;
   let previousPointer = null;
+  const activePointers = new Map();
+  let pinchDistance = null;
   let viewProjection;
   let pixelWidth = 0;
   let pixelHeight = 0;
@@ -104,7 +106,7 @@ export async function initTerrain({
   pins.className = 'terrain-labels';
   Object.assign(pins.style, { position: 'absolute', inset: '0', pointerEvents: 'none', overflow: 'hidden' });
   container.appendChild(pins);
-  canvas.setAttribute('aria-label', 'Interactive terrain of Okmok volcano from GMRT elevation data. Drag to rotate; use arrow keys to orbit, plus and minus to zoom, and Home to reset.');
+  canvas.setAttribute('aria-label', 'Interactive terrain of Okmok volcano from GMRT elevation data. Drag to rotate; pinch to zoom. Use arrow keys to orbit, plus and minus to zoom, and Home to reset.');
   canvas.setAttribute('role', 'img');
   canvas.tabIndex = 0;
   Object.assign(canvas.style, { display: 'block', width: '100%', height: '100%', touchAction: 'pan-y', cursor: 'grab' });
@@ -846,25 +848,47 @@ export async function initTerrain({
     listen(finePointer,'change',motionPreferenceChanged);
     listen(reducedMotion,'change',motionPreferenceChanged);
   }
+  const pointerDistance = () => {
+    const [first,second] = activePointers.values();
+    return second ? Math.hypot(second.x - first.x,second.y - first.y) : null;
+  };
+  const updateDragState = () => {
+    dragging = activePointers.size > 0;
+    previousPointer = activePointers.size === 1 ? activePointers.values().next().value : null;
+    pinchDistance = pointerDistance();
+    canvas.style.cursor = dragging ? 'grabbing' : 'grab';
+  };
   listen(canvas, 'pointerdown', event => {
     if (event.button !== 0) return;
-    releaseFraming();
-    view.yaw += parallax.x;
-    view.pitch = terrainOrbitPitch(view.pitch+parallax.y,mechanicsOrbit());
-    clearParallax();
-    dragging = true;
-    previousPointer = { x: event.clientX, y: event.clientY };
+    if (!activePointers.size) {
+      releaseFraming();
+      view.yaw += parallax.x;
+      view.pitch = terrainOrbitPitch(view.pitch+parallax.y,mechanicsOrbit());
+      clearParallax();
+    }
+    activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
     canvas.setPointerCapture(event.pointerId);
-    canvas.style.cursor = 'grabbing';
+    updateDragState();
   });
   listen(canvas, 'pointermove', event => {
-    if (!dragging || !previousPointer) return;
-    view.yaw -= (event.clientX - previousPointer.x) * .005;
-    view.pitch = terrainOrbitPitch(view.pitch + (event.clientY - previousPointer.y) * .004,mechanicsOrbit());
-    previousPointer = { x: event.clientX, y: event.clientY };
+    if (!activePointers.has(event.pointerId)) return;
+    const point = {x:event.clientX,y:event.clientY};
+    activePointers.set(event.pointerId,point);
+    if (activePointers.size >= 2) {
+      const distance = pointerDistance();
+      if (pinchDistance > 0 && distance > 0) zoomTo(view.zoom * distance / pinchDistance);
+      pinchDistance = distance;
+    } else if (previousPointer) {
+      view.yaw -= (point.x - previousPointer.x) * .005;
+      view.pitch = terrainOrbitPitch(view.pitch + (point.y - previousPointer.y) * .004,mechanicsOrbit());
+      previousPointer = point;
+    }
     requestRender();
   });
-  const endDrag = () => { dragging = false; previousPointer = null; canvas.style.cursor = 'grab'; };
+  const endDrag = event => {
+    if (!activePointers.delete(event.pointerId)) return;
+    updateDragState();
+  };
   listen(canvas, 'pointerup', endDrag);
   listen(canvas, 'pointercancel', endDrag);
   listen(canvas, 'lostpointercapture', endDrag);
